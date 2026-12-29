@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hand gesture models: benchmark</title>
-<meta name="claude:search" content="A results report for a university hand gesture recognition project: MediaPipe Hands against hand and gesture detectors on the HaGRIDv2 test images, with recall by hand size, the gesture-to-pose mapping check, the eight pilot models compared on accuracy, MacBook speed and a webcam clip, and the decision to train YOLO26n-pose fully. Tables and bar rows on a deep blue title band.">
+<title>Hand gesture models: final benchmark</title>
+<meta name="claude:search" content="Final results report of a university hand gesture recognition project (CENG391): our own YOLO hand-joint models trained on HaGRIDv2 against the MediaPipe Hands API, scored on 200 hand-labelled webcam frames, on HaGRID test images (hand detection precision, recall, F1) and on a prompted webcam take through the real app pipeline, with MacBook speed, full-training curves, gesture detectors and limits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -51,53 +51,133 @@ tr.us td{color:var(--mag);font-weight:600}
 .pill.run{background:var(--mag);color:#fff}
 pre,.scroll{overflow-x:auto}
 nav.scroll{display:flex;gap:18px;font-size:15px;padding:12px 0;white-space:nowrap}
-nav a{color:var(--ink)}
+nav a{color:var(--ink);flex:none}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.row{grid-template-columns:110px minmax(0,1fr) 46px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header><div class="wrap">
-<h1>MediaPipe misses one small hand in three; a detector trained on HaGRID misses almost none</h1>
-<p>First measured results of the CENG391 hand gesture project: the MediaPipe baseline the app uses today and the HaGRID authors' reference detectors, on 6,000 test images of people never seen in training. Our eight pilot models are compared below. YOLO26n-pose, trained on the whole HaGRIDv2 train split, now nearly matches MediaPipe on our webcam clip; YOLO26s-pose is training the same way.</p>
-<div class="meta">22 Dec 2026, afternoon. Branch feat/model-benchmark. Every number comes from a file in benchmarks/results/ or training/results/pilots/.</div>
+<h1>Our own hand-joint model is as accurate as MediaPipe on open hands, not yet on curled fingers</h1>
+<p>Final results of the CENG391 hand gesture project. We trained our own 21-joint hand model on HaGRIDv2 and compared it with the MediaPipe API the app used, on the same data and the same MacBook: on joints clicked by hand, on 6,000 HaGRID test images of people never seen in training, and on a webcam take that runs the real app pipeline.</p>
+<div class="meta">29 Dec 2026, evening. Branch feat/model-benchmark. Every number comes from a file in benchmarks/results/ or training/results/pilots/. YOLO26s-pose, full is still training (5 of 9 epochs) and is added when it ends.</div>
 </div></header>
 
 <div class="wrap">
-<nav class="scroll"><a href="#detect">Hand detection</a><a href="#poses">Gestures to poses</a><a href="#joints">Joints</a><a href="#ours">Our models</a><a href="#full">Full training</a><a href="#pilots">Pilot comparison</a><a href="#next">Next</a><a href="#method">Method</a></nav>
+<nav class="scroll"><a href="#found">What we found</a><a href="#labels">Hand-labelled joints</a><a href="#clip">Webcam clip</a><a href="#full">Full training</a><a href="#detect">Hand detection</a><a href="#poses">Gestures to poses</a><a href="#gestures">Gesture detectors</a><a href="#limits">Limits</a><a href="#method">Method</a></nav>
 
 <div class="hero">
-<div class="chart" id="sizechart">
-<h3 style="margin-top:0">Hands found, by hand size (recall at IoU 0.5)</h3>
-<div id="bars"></div>
-<p class="note">Size = square root of the hand box area over the image area: small under 0.10 (1,416 hands), medium 0.10 to 0.15 (3,134), large over 0.15 (3,759). Each model at the threshold the app uses.</p>
+<div class="chart">
+<h3 style="margin-top:0">Joints within 5% of the hand size, 200 hand-labelled frames</h3>
+<div id="labelbars"></div>
+<p class="note">Joints clicked by hand by a team member on frames of the webcam take; joints he could not see are left out. A frame where a model finds no hand counts all its joints as wrong. Hand size: the longer side of the box around the labelled joints, about 100 px here.</p>
 </div>
 <div>
 <div class="figs">
-<div class="fig hot"><b>0.667</b><span>MediaPipe recall on small hands</span></div>
-<div class="fig"><b>0.910</b><span>MediaPipe F1, all hands, IoU 0.5</span></div>
-<div class="fig"><b>0.982</b><span>HaGRID authors' hand detector F1</span></div>
+<div class="fig"><b>93.5%</b><span>MediaPipe joints within 5%</span></div>
+<div class="fig hot"><b>81.9%</b><span>Ours (YOLO26n, full) within 5%</span></div>
+<div class="fig"><b>53 fps</b><span>Ours on the MacBook CPU (MediaPipe 126)</span></div>
 </div>
 <h3>What this means</h3>
-<p>MediaPipe is very precise (0.961) but loses hands that are far from the camera. HaGRID covers people 0.5 to 4 m away, which is where a trained detector should win, and the authors' detector shows it can: recall 0.994 on small hands.</p>
-<p>That detector was trained on all of HaGRID's training images, ours on a 48,000-image subset for 16 epochs, so it is a ceiling, not a rival. The question for our pilots is how close a small budget gets.</p>
-<p class="note">Box shape caps MediaPipe at IoU 0.75: even HaGRID's own joints, boxed the same way, overlap the annotated box at 0.75 or more for only 80.8% of hands. Compare MediaPipe with detectors at IoU 0.3 and 0.5.</p>
+<p>Training on the whole HaGRIDv2 train split (821,458 images) took our YOLO26n-pose from 72.0% to 81.9% of joints right and from 57.3% to 83.8% of poses right on the webcam take, against MediaPipe's 85.1%. It runs in real time on the MacBook.</p>
+<p>The gap to MediaPipe is almost all in curled fingers: on open palm, pinch, two and three fingers ours is within 3 points of MediaPipe; on fist it gets 11% of joints right (MediaPipe 68%), on thumbs up 56% (89%).</p>
 </div>
 </div>
 
+<section id="found">
+<h2>What we found</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Question</th><th>Answer</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Can our own joint model replace MediaPipe in the app?</td><td>For open-hand gestures and mouse control, yes: 83.8% of poses right (MediaPipe 85.1%), 25 of 33 actions hit (25), fewer wrong mouse actions (4 against 9) and no unwanted clicks at rest (MediaPipe 7). Not for right click: 1 of 3 middle pinches (MediaPipe 3 of 3).</td><td>Webcam clip, rule classifier</td></tr>
+<tr><td>How accurate are its joints?</td><td>81.9% within 5% of the hand size, 90.9% within 10%; MediaPipe 93.5% and 98.8%. Mean error 3.6 px against 1.8 px.</td><td>200 hand-labelled frames</td></tr>
+<tr><td>Where does it fail?</td><td>Curled or hidden fingers: fist 11%, thumbs up 56%, middle pinch 73% of joints within 5% (MediaPipe 68%, 89%, 91%).</td><td>Hand-labelled frames, by pose</td></tr>
+<tr><td>Does it find hands MediaPipe misses?</td><td>Yes. On HaGRID test images every detector trained on HaGRID finds 98 to 99.8% of hands (F1 0.98 to 0.99); MediaPipe finds 86.5%, and only 66.7% of small, far-away hands.</td><td>6,000 HaGRID test images</td></tr>
+<tr><td>Is it fast enough?</td><td>53 fps on the MacBook CPU (18.9 ms a frame); MediaPipe 126 fps.</td><td>Speed run, 300 frames</td></tr>
+<tr><td>Did the full training pay off?</td><td>Yes. Joint mAP50-95 on HaGRID test 0.517 to 0.622; poses right on the clip 57.3% to 83.8%; frames without a hand on the labelled set 17 to 0.</td><td>Pilot against full run</td></tr>
+<tr><td>Learned classifier or the hand-written rules?</td><td>On MediaPipe's joints the learned classifier is far better on HaGRID (93.6% against 79.9% of poses right). On our joints the rules stay better on the clip (83.8% against 70.0%).</td><td>HaGRID test hands; webcam clip</td></tr>
+<tr><td>Gesture detector as a second approach?</td><td>It works in media mode (YOLO26s: 13 of 18 media actions, MediaPipe 11), but it gives no joints, so it cannot drive the mouse.</td><td>Webcam clip, media prompts</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="labels">
+<h2>Hand-labelled joints: the accuracy check that does not come from MediaPipe</h2>
+<p>HaGRID's joint labels were made by MediaPipe, so on HaGRID a joint score only says how closely a model copies MediaPipe. For an independent check, 200 frames of the webcam take were labelled by hand: Berkay clicked all 21 joints on each frame (about 22 s per frame); the labelling page shows only the image, with no model output and no suggested point. Each model runs over the whole take in order, as in the app, and is scored on the labelled frames.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Model</th><th>Mean error</th><th>Median error, share of hand size</th><th>Joints within 5%</th><th>Within 10%</th><th>Frames without a hand</th></tr></thead>
+<tbody id="labeltab"></tbody></table></div>
+<h3>Joints within 5%, by the pose the frame shows</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Model</th><th>Open palm</th><th>Pointing</th><th>Two fingers</th><th>Three fingers</th><th>Pinch</th><th>Middle pinch</th><th>Thumbs up</th><th>Fist</th></tr></thead>
+<tbody id="posepcktab"></tbody></table></div>
+<p class="note">Labels: one labeller, one person's hand, one take in normal light; 568 of 4,200 joints were marked not visible and are left out. Check of the labels: on hard frames (fist, thumbs up) the clicks follow the visible knuckles and differ from MediaPipe; on open hands both agree to about a pixel. A second labeller on the same frames would show how much two people's clicks differ; we did not have one. Files: benchmarks/results/joints__*__labels-full.json.</p>
+</section>
+
+<section id="clip">
+<h2>On the webcam take: the real app pipeline, end to end</h2>
+<p>A prompted take of Erdem in normal light: 48 prompts, 14,339 frames, each pose three times. Every model runs through the app's own classifier, voting filter and state machine, headless. An action counts as hit when the intended event fires inside the prompt.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Model</th><th>Box mAP50-95</th><th>Joint mAP50-95</th><th>Mac ms per frame</th><th>Mac fps</th><th>Hand found</th><th>Hand found, pose frames</th><th>Poses right, rules / learned</th><th>Actions hit of 33, rules / learned</th><th>Unwanted mouse actions at rest, rules / learned</th><th>Middle pinch hit</th></tr></thead>
+<tbody id="jointtab"></tbody></table></div>
+<p class="note">Box and joint mAP: HaGRID test images (Ultralytics). Rules = the app's hand-written classifier; learned = the MLP below, trained on MediaPipe's joints. Wrong mouse actions during tasks (rules): MediaPipe 9, YOLO26n full 4, YOLO26n pilot 21, YOLO26s pilot 33, YOLO11n pilot 48.</p>
+<h3>Wrong clicks: a pinch needs fingertips the model is sure of</h3>
+<p>The full YOLO26n first fired 30 wrong mouse actions during tasks and 8 unwanted clicks at rest, almost all left clicks from brief false pinches. On those frames the model is unsure where the thumb or index tip is: their keypoint confidence is mostly below 0.99, on real pinches 0.997 or more, while the pinch distance does not separate the two. A pinch is now called only when both fingertips are at 0.99 or above (on for this model only). The limit was chosen on the take's first repeat and checked on repeats 2 and 3. Result: 4 wrong mouse actions during tasks, 0 unwanted clicks at rest, every pinch still hit. A code review found that an unsure fingertip could swap a right click for a left click when both fingers were near the thumb; the closer finger now picks the click first (no change on the take).</p>
+</section>
+
+<section id="full">
+<h2>Full training on the whole HaGRIDv2 train split</h2>
+<p>Both full runs start from their pilot's weights and train on all 821,458 train images of 57,656 people, on a Colab L4. YOLO26n-pose ran 12 epochs in 14.8 h. YOLO26s-pose was planned for 9 epochs; Colab took its machine back after epoch 5 and the last 4 epochs resume when Colab gives an L4 again (it refused all evening on 29 Dec).</p>
+<div class="two">
+<div class="chart">
+<h3 style="margin-top:0">Joint mAP50-95 after each epoch (validation images)</h3>
+<div id="epochbars"></div>
+<p class="note">YOLO26s after epoch 5 is already above YOLO26n's final epoch on the validation images. Its learning rate had not yet come down, so its last epochs should add more than YOLO26n's last three (+0.009).</p>
+</div>
+<div>
+<h3 style="margin-top:0">Our models, in training order</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Run</th><th>Task</th><th>Starts from</th><th>Training time</th><th>State</th></tr></thead>
+<tbody id="runtab"></tbody></table></div>
+<p class="note">Pilots: 48,000 images, 16 epochs, 512 px, one T4. Joints = hand box and 21 joints, the project's main model. Gestures = box and gesture class.</p>
+</div>
+</div>
+<h3>How the full runs were set up, and what went wrong on the way</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Step</th><th>What we did</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Data</td><td>The official train split packed into 34 tar shards on Drive (98.4 GB), with checksums; each GPU machine copies them to its own disk (about 14 min).</td><td>Reading 821k small files from Drive during training is far too slow.</td></tr>
+<tr><td>Speed probe</td><td>One epoch timed on the L4 at batch 32, 64 and 128: YOLO26n 81, 72 and 67 min; YOLO26s 117, 111 and 111 min.</td><td>Batch 64 for both: almost all the gain, with memory to spare.</td></tr>
+<tr><td>Budget</td><td>150 Colab units for both runs, epochs computed from the units and fixed before the start, with a floor of 44.5 units that is never crossed.</td><td>Both models in the app's menu: YOLO26n the fast one, YOLO26s the more accurate one (Erdem, 20 Dec).</td></tr>
+<tr><td>Unattended</td><td>Colab is driven from an always-on server: a watcher checkpoints every epoch to Drive, re-attaches when the connection drops and stops the machine when the run ends or the floor is near.</td><td>No laptop has to stay awake.</td></tr>
+<tr><td>Lost night (21 Dec)</td><td>YOLO26s's first machine sat idle for about 14 h: the data copy hung on a lost connection, which nothing checked (about 40 units). The copy now runs in the background on the machine and is polled.</td><td>YOLO26s gets 9 epochs, not 12, with one lost session kept in reserve.</td></tr>
+<tr><td>Machine taken back (22 Dec)</td><td>Colab ended the YOLO26s session after epoch 5. The checkpoint was on Drive, so nothing was lost.</td><td>Colab can reclaim a GPU at any time.</td></tr>
+<tr><td>Failed resume (23 Dec)</td><td>The Drive sign-in a new machine needs never came, and the script did not notice: the machine billed idle for about 4.5 h (about 12.5 units). The resume now waits for the sign-in, stops the machine on every failure and first exports the epochs done as a model.</td><td>No idle billing; a second loss still leaves a usable YOLO26s.</td></tr>
+</tbody></table></div>
+</section>
+
 <section id="detect">
 <h2>Hand detection on the HaGRIDv2 test images</h2>
+<p>6,000 test images, 8,309 hands, 2,059 people not seen in training. A hand is found when a box overlaps it at IoU 0.5.</p>
+<div class="two">
+<div>
 <div class="scroll"><table class="stack">
-<thead><tr><th>Model</th><th>Threshold</th><th>Precision</th><th>Recall</th><th>F1 @0.5</th><th>F1 @0.3</th><th>F1 @0.75</th><th>AP50</th></tr></thead>
+<thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>AP50</th></tr></thead>
 <tbody id="dettab"></tbody></table></div>
-<p class="note">MediaPipe gives no box score, so it has no AP; its operating points come from its detection-confidence setting. Its box is drawn around its joints with padding fitted on training images. The gestures model draws one box around both hands for two-handed gestures, as it was trained to; per hand, which is what the app needs, it reaches F1 0.801; against its own two-hand boxes 0.979.</p>
+<p class="note">MediaPipe and the HaGRID authors' detector: our image benchmark at the threshold the app uses (MediaPipe 0.5, authors 0.25). Our models: the precision and recall Ultralytics reports on the same test images, at the confidence where its F1 is highest. MediaPipe gives no box score, so it has no AP; its box is drawn around its joints with padding fitted on training images.</p>
+</div>
+<div class="chart">
+<h3 style="margin-top:0">Hands found, by hand size (recall at IoU 0.5)</h3>
+<div id="bars"></div>
+<p class="note">Size = square root of the hand box area over the image area: small under 0.10 (1,416 hands), medium 0.10 to 0.15 (3,134), large over 0.15 (3,759).</p>
+</div>
+</div>
 <h3>Where MediaPipe loses hands, by gesture</h3>
 <div id="classbars"></div>
 <p class="note">Recall at IoU 0.5, MediaPipe at threshold 0.5. The authors' hand detector finds at least 99% of every class.</p>
 </section>
 
 <section id="poses">
-<h2>From joints to the app's poses: the learned classifier beats the hand-written rules</h2>
+<h2>From joints to the app's poses: the learned classifier beats the hand-written rules on MediaPipe's joints</h2>
 <div class="two">
 <div>
 <p>The app turns 21 joints into one of its poses with hand-written rules. We trained a small network (42 inputs, 256, 256, 34 classes) on the joints of the 48,000 training images to do the same job, and compared both on MediaPipe's joints for the test images.</p>
@@ -107,150 +187,84 @@ nav a{color:var(--ink)}
 <tr><td>Hand-written rules</td><td class="n">79.9%</td><td class="n">52.4%</td></tr>
 <tr class="us"><td>Learned classifier</td><td class="n">93.6%</td><td class="n">5.9%</td></tr>
 </tbody></table></div>
-<p class="note">Share of found hands. "Unmapped" are HaGRID gestures the app has no pose for (for example rock, call, thumb_index); any pose for them is a false activation. On its own the classifier reaches accuracy 0.959 and macro-F1 0.962 over 34 classes on 7,352 test hands. Its inputs are MediaPipe joints, as are its labels' source.</p>
+<p class="note">Share of found hands. "Unmapped" are HaGRID gestures the app has no pose for (for example rock, call, thumb_index); any pose for them is a false activation. On its own the classifier reaches accuracy 0.959 and macro-F1 0.962 over 34 classes on 7,352 test hands. On our own joints it does worse than the rules (70.0% against 83.8% on the webcam take), because it was trained on MediaPipe's joints.</p>
 </div>
 <div>
 <h3 style="margin-top:0">Where the rules fail</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>HaGRID gesture</th><th>Should be</th><th>Rules</th><th>Learned</th></tr></thead>
 <tbody id="posetab"></tbody></table></div>
-<p class="note">Share of each class's hands given the right pose. Below, unmapped gestures the rules turn into an action: three2 becomes TWO_FINGER 97.2%, thumb_index becomes POINTING 94.9%, mute becomes POINTING 76.3%.</p>
+<p class="note">Share of each class's hands given the right pose. Unmapped gestures the rules turn into an action: three2 becomes TWO_FINGER 97.2%, thumb_index becomes POINTING 94.9%, mute becomes POINTING 76.3%.</p>
 </div>
 </div>
 </section>
 
-<section id="joints">
-<h2>Joints: only agreement with MediaPipe can be measured on HaGRID</h2>
-<p>HaGRID's joint labels were made by MediaPipe itself, so they cannot say how accurate MediaPipe is, and for our models they measure how closely we copy it. MediaPipe found 6,732 of the 7,352 labelled hands; on those, 81.4% of joints lie within 5% of the hand size of the label and 91.2% within 10%. Accuracy claims will come from about 200 frames of our own webcam clips with joints clicked by hand.</p>
-</section>
-
-<section id="ours">
-<h2>Our models: pilots done, YOLO26n trained fully, YOLO26s training</h2>
-<p>Eight pilot runs, identical settings (512 px, 16 epochs, SGD, seed 0), one after another on one T4 GPU: Colab refused extra sessions. The last one finished at 04:24 Istanbul time on 20 Dec. The two full runs, YOLO26n-pose and YOLO26s-pose on the whole HaGRIDv2 train split, ran on a Colab L4, one after the other.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Run</th><th>Task</th><th>Starts from</th><th>Training time (pilots T4, full runs L4)</th><th>State</th></tr></thead>
-<tbody id="runtab"></tbody></table></div>
-<p class="note">Joints = hand box and 21 joints, the project's main model. Gestures = box and gesture class. The 48,000 / 6,000 / 6,000 subset keeps HaGRID's split by person; 12.5% of hands have no joint labels (MediaPipe missed them when the dataset was labelled) and keep their box. The median hand is 61 px tall at 512 px.</p>
-</section>
-
-<section id="full">
-<h2>Full training: YOLO26n-pose nearly matches MediaPipe on the webcam clip</h2>
-<p>YOLO26n-pose was trained again from its pilot's weights on the whole HaGRIDv2 train split: 821,458 images of 57,656 people, 12 epochs, 14.8 h on a Colab L4. Its joint mAP50-95 on the HaGRID test images went from 0.517 to 0.622, above the YOLO26s pilot (0.587). On the webcam clip it finds the hand on 99.9% of frames and gets 83.8% of poses right, against MediaPipe's 100% and 85.1%.</p>
-<div class="two">
-<div class="chart">
-<h3 style="margin-top:0">Joint mAP50-95 after each epoch (validation images)</h3>
-<div id="epochbars"></div>
-<p class="note">Most of the gain comes in the first epochs; the last three add 0.009.</p>
-</div>
-<div>
-<h3 style="margin-top:0">Against the pilot and MediaPipe</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>On the webcam clip</th><th>MediaPipe</th><th>YOLO26n full</th><th>YOLO26n pilot</th></tr></thead>
-<tbody>
-<tr><td>Hand found</td><td class="n">100%</td><td class="n">99.9%</td><td class="n">94.0%</td></tr>
-<tr><td>Poses right (rules)</td><td class="n">85.1%</td><td class="n">83.8%</td><td class="n">57.3%</td></tr>
-<tr><td>Intended actions hit, of 33</td><td class="n">25</td><td class="n">25</td><td class="n">25</td></tr>
-<tr><td>Middle pinch (right click)</td><td class="n">3 of 3</td><td class="n">1 of 3</td><td class="n">0 of 3</td></tr>
-<tr><td>Wrong mouse actions during tasks</td><td class="n">9</td><td class="n">4 (30 before the fix)</td><td class="n">21</td></tr>
-<tr><td>Unwanted clicks at rest</td><td class="n">7</td><td class="n">0 (8 before the fix)</td><td class="n">4</td></tr>
-<tr><td>Frames per second on the MacBook</td><td class="n">126</td><td class="n">53</td><td class="n">45</td></tr>
-</tbody></table></div>
-<p class="note">The rules beat the learned classifier with these joints (83.8% against 70.0% poses right), so the rules stay. Fix for wrong clicks: the full model's false pinches came from frames where it was unsure of the thumb or index tip (keypoint confidence below 0.99; real pinches 0.997 or more), so a pinch now needs both tips at 0.99. The limit was chosen on the clip's first repeat only; on the other two it kept 189 of 193 real pinch frames and 2 of 137 false ones. HaGRID joint scores are agreement with MediaPipe; the hand-labelled frames will give the real joint accuracy.</p>
-</div>
-</div>
-<h3>How the full runs were set up, and what changed on the way</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Step</th><th>What we did</th><th>Why</th></tr></thead>
-<tbody>
-<tr><td>Data</td><td>The official train split packed into 34 tar shards on Drive (98.4 GB), with checksums; each GPU machine copies them to its own disk (about 14 min).</td><td>Reading 821k small files from Drive during training is far too slow.</td></tr>
-<tr><td>Speed probe</td><td>One epoch timed on the L4 at batch 32, 64 and 128: YOLO26n 81, 72 and 67 min; YOLO26s 117, 111 and 111 min (batch 128 uses all 23 GB).</td><td>Batch 64 for both: almost all the gain, with memory to spare.</td></tr>
-<tr><td>Budget</td><td>150 Colab units for both runs, epochs computed from the units and fixed before the start (12 each), with a floor of 44.5 units that is never crossed.</td><td>Both models in the app's menu: YOLO26n the fast one, YOLO26s the more accurate one (Erdem, 20 Dec).</td></tr>
-<tr><td>One after the other</td><td>Colab refused a second GPU session and had no A100 free, so the runs share one L4 in turn.</td><td>The account allows one GPU session.</td></tr>
-<tr><td>Unattended</td><td>Colab is driven from an always-on server: a watcher checkpoints every epoch to Drive, re-attaches if the connection drops, and stops the machine when the run ends or the floor is near.</td><td>No laptop has to stay awake.</td></tr>
-<tr><td>YOLO26s: 9 epochs, not 12</td><td>Its first machine sat idle for about 14 h on the night of 21 Dec: the data copy hung on a lost connection, which nothing checked. That cost about 40 units. The copy now runs in the background on the machine and is polled.</td><td>9 epochs fit the remaining units above the floor, with one lost session kept in reserve. The two full runs are therefore not trained for the same number of epochs.</td></tr>
-</tbody></table></div>
-</section>
-
-<section id="pilots">
-<h2>Pilot comparison: YOLO26n-pose goes to full training</h2>
-<p>Accuracy is on the 6,000 HaGRID test images (Ultralytics mAP). Speed is the MacBook (Apple M5, CPU, 640×480 frames, mean of 300 frames). The clip is Erdem's webcam take: normal light, 48 prompts, 14,339 frames. MediaPipe is the reference.</p>
-<div class="two">
-<div class="chart">
-<h3 style="margin-top:0">Joint models at a glance</h3>
-<div id="pilotbars"></div>
-<p class="note">Grey bars: MediaPipe; the other bars: our pilots. Frames per second are scaled to the fastest model. MediaPipe has no joint mAP on HaGRID: its joints are the labels.</p>
-</div>
-<div>
-<h3 style="margin-top:0">What we found</h3>
-<p>YOLO26n-pose is the model for the full run. It runs in real time on the MacBook (45 fps) and fired the fewest unwanted mouse actions at rest (4; MediaPipe 7). YOLO26s-pose has the best joints (0.587) but is slower (31 fps) and took 1.5 times as long to train. YOLO11n-pose is faster, but its joints are weaker (0.447) and it fired 18 unwanted mouse actions at rest.</p>
-<p>Our models still trail MediaPipe on the clip: YOLO26n found the hand on 91.2% of pose frames (MediaPipe 100%) and got the pose right 57.3% of the time (MediaPipe 85.1%). No joint model handles the middle pinch yet: YOLO26n 0 of 3, MediaPipe 3 of 3.</p>
-<p>These are pilots: 16 epochs on 48,000 images. The full run uses the whole train split and starts from the pilot.</p>
-<p><span class="pill">Full training: done</span> joints-yolo26n on the whole HaGRIDv2 train split: joint mAP50-95 0.622, 83.8% poses right on the clip (<a href="#full">full training</a>). YOLO26s-pose follows.</p>
-</div>
-</div>
-<h3>Joint models (hand box and 21 joints)</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Model</th><th>Box mAP50-95</th><th>Joint mAP50-95</th><th>Mac ms per frame</th><th>Mac fps</th><th>Clip: hand found</th><th>Hand found, pose frames</th><th>Poses right, rules / learned</th><th>Actions hit of 33, rules / learned</th><th>Unwanted mouse actions at rest, rules / learned</th><th>Middle pinch hit</th></tr></thead>
-<tbody id="jointtab"></tbody></table></div>
-<p class="note">Rules = the app's hand-written classifier; learned = the MLP above, trained on MediaPipe's joints. Unwanted media actions at rest (rules): 0 for MediaPipe and YOLO26n, 2 for YOLO26n full, 2 for YOLO26s, 1 for YOLO11n.</p>
-<h3>Gesture and hand detectors (box and class, no joints)</h3>
+<section id="gestures">
+<h2>Second approach: gesture detectors (box and class, no joints)</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Model</th><th>Box mAP50</th><th>Box mAP50-95</th><th>Mac ms per frame</th><th>Mac fps</th><th>Clip: hand found</th><th>Poses right</th><th>Actions hit of 18</th><th>Unwanted media actions at rest</th></tr></thead>
 <tbody id="gesttab"></tbody></table></div>
-<p class="note">The app uses detectors in media mode only, so the clip has 18 action prompts for them; MediaPipe's row counts the same 18. "–": not measured. The hand box pilot has no speed or clip run. The clip runs also log their own timings, but these vary too much between runs of the same model (joints-yolo26n: 5.5 fps with rules, 30.7 with the learned classifier), so speed comes from the separate speed run.</p>
+<p class="note">A detector gives no joints, so the app uses it in media mode only and mouse mode falls back to MediaPipe; the take has 18 media prompts for it, and MediaPipe's row counts the same 18. "–": not measured; the hand box pilot has no speed or clip run.</p>
 </section>
 
-<section id="next">
-<h2>Next</h2>
+<section id="limits">
+<h2>Limits and what is not done</h2>
 <div class="scroll"><table class="stack">
-<thead><tr><th>Step</th><th>Who</th><th>When</th></tr></thead>
+<thead><tr><th>Limit</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td>Full training of YOLO26s-pose on the whole train split, 9 epochs (in progress)</td><td>Colab, driven from the server</td><td>Until about 23 Dec, 07:00</td></tr>
-<tr><td>Score the YOLO26s full model on the HaGRID test images, the MacBook and the webcam clip, as for YOLO26n</td><td>Claude</td><td>When the run ends</td></tr>
-<tr><td>Check the fingertip limit (0.99) on the YOLO26s full model and on a second webcam take</td><td>Claude, Erdem records</td><td>After the YOLO26s results</td></tr>
-<tr><td>Click joints on about 200 frames for an accuracy check that does not come from MediaPipe</td><td>Team</td><td>Labelling pack ready</td></tr>
-<tr><td>Calibrate the 2D pinch rule on the clips; pull request to the main repo</td><td>Claude, Berkay reviews</td><td>After the full run</td></tr>
+<tr><td>YOLO26s-pose, full: 5 of 9 epochs</td><td>Its scores are added when the last 4 epochs finish; until then the YOLO26s rows are the pilot.</td></tr>
+<tr><td>One webcam take, one labeller</td><td>One person, normal light, one camera. Dim light and far from the camera were planned but not recorded; no second labeller to measure how much two people's clicks differ.</td></tr>
+<tr><td>Curled fingers</td><td>Our joints fail on fist and thumbs up, and the right click (middle pinch) suffers for it. More training on those poses is the next model work.</td></tr>
+<tr><td>HaGRID joint scores</td><td>HaGRID's joints come from MediaPipe, so our joint mAP there is agreement with MediaPipe, not accuracy. The hand-labelled frames are the accuracy check.</td></tr>
+<tr><td>Detection protocol</td><td>Our models' precision and recall are Ultralytics' best-F1 operating point; MediaPipe's and the authors' are at the app's thresholds. Close, not identical.</td></tr>
+<tr><td>Speed</td><td>One MacBook (Apple M5), CPU only, 640×480 frames.</td></tr>
 </tbody></table></div>
 </section>
 
 <section id="method">
 <h2>Method</h2>
-<p>Data: HaGRIDv2 at 512 px, a seeded 60,000-image subset balanced over 34 classes, taken from the official zip by range requests on Colab. Test part: 6,000 images, 8,309 hands, 2,059 people, none of them in training. Two people found in both official train and test were removed from test.</p>
-<p>A prediction matches a hand at IoU 0.5 unless stated. MediaPipe runs in image mode with up to two hands. Detectors keep every box above their threshold. Thresholds named "app" are the ones the app uses. Code: benchmarks/images; full tables: python -m benchmarks.images.report.</p>
-<p>Full runs: the whole official train split, warm start from the pilot, batch 64, epochs fixed from the unit budget before the start (training/full_config.json, training/full_train.py). Test metrics use the pilots' 6,000 test images at batch 32, so pilots and full runs are scored the same way.</p>
-<p class="note">Speed comes from a separate run on the MacBook (Apple M5, CPU, 640×480 frames, 300 measured frames); Colab timings came from a loaded shared CPU and are not used. Pilot accuracy: Ultralytics test-split metrics in training/results/pilots/. Dataset licence: a CC BY-SA 4.0 variant (HaGRID authors).</p>
+<p>Data: HaGRIDv2 at 512 px. Pilots: a seeded 60,000-image subset balanced over 34 classes, split by person as in the official split (48,000 / 6,000 / 6,000). Full runs: the whole official train split, warm start from the pilot, batch 64, epochs fixed from the unit budget before the start (training/full_config.json, training/full_train.py). Test metrics use the pilots' 6,000 test images at batch 32, so pilots and full runs are scored the same way.</p>
+<p>Hand-labelled joints: benchmarks/tools/label_pack (labelling pages), benchmarks/joints_eval (scoring). Webcam take: benchmarks/clips (recorder, runner, report). Fingertip limit: benchmarks/tools/tip_gate. Image benchmark: benchmarks/images.</p>
+<p class="note">Speed comes from a separate run on the MacBook (Apple M5, CPU, 640×480 frames, 300 measured frames); Colab timings came from a loaded shared CPU and are not used. Dataset licence: a CC BY-SA 4.0 variant (HaGRID authors). Training uses Ultralytics (AGPL-3.0).</p>
 </section>
 </div>
 
 <script>
 {
-const sizes=[
- ["MediaPipe (app)",[.667,.865,.939],"mp"],
- ["Authors' hand detector",[.994,.998,.999],"ref"]];
+const f3=v=>v==null?'–':v.toFixed(3),f1=v=>v==null?'–':v.toFixed(1),p1=v=>v==null?'–':(v*100).toFixed(1)+'%',p0=v=>v==null?'–':Math.round(v*100)+'%',i0=v=>v==null?'–':Math.round(v);
+// name, mean px, median share, within 5%, within 10%, frames without a hand, within 5% by pose (open palm, pointing, two, three, pinch, middle pinch, thumbs up, fist)
+const labels=[["MediaPipe (reference)", 1.8, 0.0107, 0.9347, 0.9876, 0, [0.982, 0.987, 0.958, 0.971, 0.965, 0.914, 0.892, 0.682]], ["YOLO26n-pose, full", 3.6, 0.0164, 0.8191, 0.9086, 0, [0.97, 0.916, 0.954, 0.949, 0.946, 0.73, 0.556, 0.108]], ["YOLO26s-pose, pilot", 4.01, 0.0198, 0.7916, 0.8882, 2, [0.988, 0.891, 0.934, 0.941, 0.888, 0.68, 0.469, 0.101]], ["YOLO11n-pose, pilot", 6.0, 0.0267, 0.7351, 0.8532, 0, [0.96, 0.876, 0.936, 0.857, 0.819, 0.6, 0.316, 0.042]], ["YOLO26n-pose, pilot", 8.58, 0.0255, 0.7197, 0.8453, 17, [0.976, 0.839, 0.918, 0.861, 0.867, 0.588, 0.149, 0.004]]];
+document.getElementById('labelbars').innerHTML=labels.map(r=>`<div class="row" role="img" aria-label="${r[0]}: ${p1(r[3])}"><span>${r[0].replace(' (reference)','')}</span><div class="track"><div class="bar ${r[0].startsWith('MediaPipe')?'':'ours'}" style="width:${r[3]*100}%"></div></div><span class="num">${p1(r[3])}</span></div>`).join('');
+document.getElementById('labeltab').innerHTML=labels.map((r,i)=>`<tr${i===1?' class="us"':''}><td>${r[0]}</td><td class="n">${f1(r[1])} px</td><td class="n">${p1(r[2])}</td><td class="n">${p1(r[3])}</td><td class="n">${p1(r[4])}</td><td class="n">${r[5]}</td></tr>`).join('');
+document.getElementById('posepcktab').innerHTML=labels.map((r,i)=>`<tr${i===1?' class="us"':''}><td>${r[0]}</td>${r[6].map(v=>`<td class="n">${p0(v)}</td>`).join('')}</tr>`).join('');
+// name, box, joint, ms, fps, found, found on pose frames, poses rules, poses learned, hits rules, hits learned, unwanted mouse rules, learned, middle pinch hits; highlighted
+const joints=[
+ ["MediaPipe (reference)",null,null,7.938,125.98,1.0,1.0,.850676,.841311,25,26,7,7,3,0],
+ ["YOLO26n-pose, full",.84251,.62245,18.90,52.91,.999346,.999482,.837922,.699792,25,24,0,0,1,1],
+ ["YOLO26s-pose, pilot",.833,.587,32.585,30.69,.989539,.984982,.740375,.580125,26,21,8,8,1,0],
+ ["YOLO26n-pose, pilot",.815,.517,22.18,45.09,.939523,.912481,.573361,.577523,25,21,4,4,0,0],
+ ["YOLO11n-pose, pilot",.834,.447,10.95,91.32,1.0,1.0,.550311,.349116,24,22,18,17,2,0]];
+document.getElementById('jointtab').innerHTML=joints.map(r=>`<tr${r[14]?' class="us"':''}><td>${r[0]}</td><td class="n">${f3(r[1])}</td><td class="n">${f3(r[2])}</td><td class="n">${f1(r[3])}</td><td class="n">${i0(r[4])}</td><td class="n">${p1(r[5])}</td><td class="n">${p1(r[6])}</td><td class="n">${p1(r[7])} / ${p1(r[8])}</td><td class="n">${r[9]} / ${r[10]}</td><td class="n">${r[11]} / ${r[12]}</td><td class="n">${r[13]} of 3</td></tr>`).join('');
+const runs=[["joints-yolo26n","Joints","YOLO26n-pose","1.9 h","Done"],["gestures-yolo26n","Gestures","YOLO26n","1.2 h","Done"],["joints-yolo11n","Joints","YOLO11n-pose","1.1 h","Done"],["joints-yolo26s","Joints","YOLO26s-pose","2.9 h","Done"],["gestures-yolo11n","Gestures","YOLO11n","0.9 h","Done"],["gestures-yolov10n","Gestures","YOLOv10n","1.3 h","Done"],["gestures-yolo26s","Gestures","YOLO26s","2.0 h","Done"],["hands-yolov10n","Hand box","YOLOv10n","1.2 h","Done"],["joints-yolo26n, full","Joints","the joints-yolo26n pilot","14.8 h","Done"],["joints-yolo26s, full","Joints","the joints-yolo26s pilot","9.3 h so far","5 of 9 epochs"]];
+document.getElementById('runtab').innerHTML=runs.map(([a,b,c,h,s])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td><td class="n">${h}</td><td><span class="pill ${s==='Done'?'':'run'}">${s}</span></td></tr>`).join('');
+const epochs={"YOLO26n-pose, full (12 epochs)":[.5062,.5361,.5557,.5738,.5863,.5944,.6028,.6079,.6116,.6137,.6179,.6205],"YOLO26s-pose, full (5 of 9 so far)":[.5662,.5957,.6109,.6260,.6378]};
+document.getElementById('epochbars').innerHTML=Object.entries(epochs).map(([name,vals])=>`<div class="grp"><h4>${name}</h4>${vals.map((v,i)=>`<div class="row" role="img" aria-label="${name} epoch ${i+1}: ${v.toFixed(3)}"><span>Epoch ${i+1}</span><div class="track"><div class="bar ours" style="width:${v/.7*100}%"></div></div><span class="num">${v.toFixed(3)}</span></div>`).join('')}</div>`).join('');
+const det=[
+ ["MediaPipe (app threshold 0.5)",.961,.865,.910,null,0],
+ ["HaGRID authors' hand detector, YOLOv10n",.966,.998,.982,.989,0],
+ ["YOLO26n joints, full",.990,.991,.991,.990,1],
+ ["YOLO26s joints, pilot",.992,.989,.990,.990,0],
+ ["YOLO26n joints, pilot",.989,.984,.986,.989,0],
+ ["YOLO11n joints, pilot",.991,.990,.991,.990,0],
+ ["YOLOv10n hand box, pilot",.992,.991,.991,.990,0]];
+document.getElementById('dettab').innerHTML=det.map(r=>`<tr${r[5]?' class="us"':''}><td>${r[0]}</td>${r.slice(1,5).map(v=>`<td class="n">${f3(v)}</td>`).join('')}</tr>`).join('');
+const sizes=[["MediaPipe (app)",[.667,.865,.939],"mp"],["Authors' hand detector",[.994,.998,.999],"ref"]];
 const names=["Small hands","Medium hands","Large hands"];
 document.getElementById('bars').innerHTML=names.map((n,i)=>`<div class="grp"><h4>${n}</h4>${sizes.map(([m,v,k])=>`<div class="row"><span>${m}</span><div class="track"><div class="bar ${k==='ref'?'ref':(v[i]<.8?'low':'')}" style="width:${v[i]*100}%"></div></div><span class="num">${v[i].toFixed(3)}</span></div>`).join('')}</div>`).join('');
-const det=[
- ["MediaPipe","0.1",.948,.895,.921,.948,.749,"–"],
- ["MediaPipe","0.5 (app)",.961,.865,.910,.934,.750,"–"],
- ["MediaPipe","0.9",.984,.424,.593,.600,.521,"–"],
- ["Authors' hand detector, YOLOv10n","0.25 (app)",.966,.998,.982,.982,.971,.989],
- ["Authors' gesture detector, YOLOv10n, per hand","0.25 (app)",.854,.754,.801,.863,.735,.662]];
-document.getElementById('dettab').innerHTML=det.map(r=>`<tr>${r.map((c,i)=>`<td${i>1?' class="n"':''}>${typeof c==='number'?c.toFixed(3):c}</td>`).join('')}</tr>`).join('');
 const cls=[["holy",.393],["timeout",.594],["xsign",.756],["no_gesture",.814],["mute",.825],["dislike",.831],["one",.859],["palm",.966]];
 document.getElementById('classbars').innerHTML=cls.map(([c,v])=>`<div class="row"><span>${c}</span><div class="track"><div class="bar ${v<.8?'low':''}" style="width:${v*100}%"></div></div><span class="num">${v.toFixed(3)}</span></div>`).join('');
 const pose=[["like","THUMBS_UP","40.7%","85.3%"],["point","POINTING","23.9%","83.5%"],["stop","OPEN_PALM","64.8%","90.3%"],["stop_inverted","OPEN_PALM","61.9%","87.5%"],["ok","PINCH","55.9%","55.9%"],["palm","OPEN_PALM","95.5%",""],["fist","FIST","84.2%",""],["three","THREE_FINGER","84.1%",""]];
 document.getElementById('posetab').innerHTML=pose.map(r=>`<tr>${r.map((c,i)=>`<td${i>1?' class="n"':''}>${c||'–'}</td>`).join('')}</tr>`).join('');
-const runs=[["joints-yolo26n","Joints","YOLO26n-pose","1.9 h","Done"],["gestures-yolo26n","Gestures","YOLO26n","1.2 h","Done"],["joints-yolo11n","Joints","YOLO11n-pose","1.1 h","Done"],["joints-yolo26s","Joints","YOLO26s-pose","2.9 h","Done"],["gestures-yolo11n","Gestures","YOLO11n","0.9 h","Done"],["gestures-yolov10n","Gestures","YOLOv10n","1.3 h","Done"],["gestures-yolo26s","Gestures","YOLO26s","2.0 h","Done"],["hands-yolov10n","Hand box","YOLOv10n","1.2 h","Done"],["joints-yolo26n, full","Joints","the joints-yolo26n pilot","14.8 h","Done"],["joints-yolo26s, full","Joints","the joints-yolo26s pilot","about 17 h","In progress"]];
-document.getElementById('runtab').innerHTML=runs.map(([a,b,c,h,s])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td><td class="n">${h}</td><td><span class="pill ${s==='Done'?'':'run'}">${s}</span></td></tr>`).join('');
-const f3=v=>v==null?'–':v.toFixed(3),f1=v=>v==null?'–':v.toFixed(1),p1=v=>v==null?'–':(v*100).toFixed(1)+'%',i0=v=>v==null?'–':Math.round(v);
-// name, box, joint, ms, fps, found, found on pose frames, poses rules, poses learned, hits rules, hits learned, unwanted mouse rules, learned, middle pinch hits; chosen
-const joints=[
- ["MediaPipe (reference)",null,null,7.938,125.98,1.0,1.0,.850676,.841311,25,26,7,7,3,0],
- ["YOLO26n-pose, full",.84251,.62245,18.90,52.91,.999346,.999482,.837922,.699792,25,24,0,0,1,1],
- ["YOLO26n-pose",.815,.517,22.18,45.09,.939523,.912481,.573361,.577523,25,21,4,4,0,0],
- ["YOLO26s-pose",.833,.587,32.585,30.69,.989539,.984982,.740375,.580125,26,21,8,8,1,0],
- ["YOLO11n-pose",.834,.447,10.95,91.32,1.0,1.0,.550311,.349116,24,22,18,17,2,0]];
-document.getElementById('jointtab').innerHTML=joints.map(r=>`<tr${r[14]?' class="us"':''}><td>${r[0]}</td><td class="n">${f3(r[1])}</td><td class="n">${f3(r[2])}</td><td class="n">${f1(r[3])}</td><td class="n">${i0(r[4])}</td><td class="n">${p1(r[5])}</td><td class="n">${p1(r[6])}</td><td class="n">${p1(r[7])} / ${p1(r[8])}</td><td class="n">${r[9]} / ${r[10]}</td><td class="n">${r[11]} / ${r[12]}</td><td class="n">${r[13]} of 3</td></tr>`).join('');
 // name, box mAP50, box mAP50-95, ms, fps, found, poses right, hits of 18, unwanted media at rest
 const gest=[
  ["MediaPipe (reference)",null,null,7.938,125.98,1.0,.850676,11,0],
@@ -261,11 +275,6 @@ const gest=[
  ["YOLOv10n",.997,.849,18.021,55.49,.967963,.822581,12,0],
  ["YOLOv10n hand box (no gesture class)",.990,.844,null,null,null,null,null,null]];
 document.getElementById('gesttab').innerHTML=gest.map(r=>`<tr><td>${r[0]}</td><td class="n">${f3(r[1])}</td><td class="n">${f3(r[2])}</td><td class="n">${f1(r[3])}</td><td class="n">${i0(r[4])}</td><td class="n">${p1(r[5])}</td><td class="n">${p1(r[6])}</td><td class="n">${r[7]==null?'–':r[7]}</td><td class="n">${r[8]==null?'–':r[8]}</td></tr>`).join('');
-const epochs=[.5062,.5361,.5557,.5738,.5863,.5944,.6028,.6079,.6116,.6137,.6179,.6205];
-document.getElementById('epochbars').innerHTML=epochs.map((v,i)=>`<div class="row" role="img" aria-label="epoch ${i+1}: ${v.toFixed(3)}"><span>Epoch ${i+1}</span><div class="track"><div class="bar ours" style="width:${v/.7*100}%"></div></div><span class="num">${v.toFixed(3)}</span></div>`).join('');
-const maxfps=Math.max(...joints.map(r=>r[4]));
-const groups=[["Joint mAP50-95, HaGRID test",r=>r[2],v=>v,f3],["Frames per second on the MacBook",r=>r[4],v=>v/maxfps,i0],["Poses right on the webcam clip (rules)",r=>r[7],v=>v,p1]];
-document.getElementById('pilotbars').innerHTML=groups.map(([t,get,scale,fmt])=>`<div class="grp"><h4>${t}</h4>${joints.filter(r=>get(r)!=null).map(r=>`<div class="row" role="img" aria-label="${r[0]}: ${fmt(get(r))}"><span>${r[0].replace(' (reference)','')}</span><div class="track"><div class="bar ${r[1]==null?'':'ours'}" style="width:${scale(get(r))*100}%"></div></div><span class="num">${fmt(get(r))}</span></div>`).join('')}</div>`).join('');
 }
 </script>
 </body>
