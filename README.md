@@ -18,9 +18,10 @@ Built with **MediaPipe Tasks API**, **Native macOS Quartz Events (PyObjC)**, **O
   - Micro-freeze window upon pinch contact prevents click-sliding.
 - **Guaranteed `mouseUp` Safety:** Unconditional hardware release when hand is lost (>200ms timeout), on application exit, or upon camera stutter.
 - **Multi-Mode Control & Touchless Switching:**
-  - **Touchless Mode Switch:** Hold a **3-Finger W-Pose** (Index, Middle, Ring extended) for **0.5s** to cycle modes (`MOUSE` $\to$ `PRESENTATION` $\to$ `MEDIA`) with an animated HUD progress ring and single-fire latching.
+  - **Touchless Mode Switch:** Hold a **3-Finger W-Pose** (Index, Middle, Ring extended) for **0.5s** to cycle modes (`MOUSE` $\to$ `SWAP` $\to$ `MEDIA` $\to$ `FANTASY`) with an animated HUD progress ring and single-fire latching.
   - **Mouse Mode:** Cursor navigation, Left Click, Drag & Drop, Right Click (Middle-Pinch), Two-Finger Pixel Scroll, Fist Clutch.
-  - **Presentation Mode:** Keynote / PowerPoint slide navigation via horizontal directional swipes (Next / Previous slide).
+  - **Swap Mode:** Switch between macOS desktops and full-screen apps (Spaces) with horizontal swipes, or open Mission Control with an upward swipe.
+  - **Fantasy Mode:** Chidori and Rasengan effects drawn over the camera image, one at a time with a 1s cooldown, with their sounds played through `afplay`. Sends no mouse, keyboard or media events.
   - **4-Way Media Mode:** Native macOS `NSSystemDefined` events:
     - 🖐️➡️ **Swipe Right:** Next Track (`NEXT_TRACK = 17`)
     - 🖐️⬅️ **Swipe Left:** Previous Track (`PREV_TRACK = 18`)
@@ -48,7 +49,7 @@ hand_gesture_control/
 │   │   ├── quartz_mouse.py     # Native macOS Quartz mouse driver
 │   │   ├── scroll.py           # Deadzone-stabilized pixel scroll driver
 │   │   ├── media.py            # macOS NSSystemDefined media controller
-│   │   └── presentation.py     # Slide arrow key presentation driver
+│   │   └── swap.py             # Control + arrow Spaces & Mission Control driver
 │   ├── tracking/
 │   │   ├── one_euro.py         # Variable dt 1€ filter
 │   │   ├── cursor_controller.py# Relative acceleration, clutch & pinch freeze
@@ -60,10 +61,15 @@ hand_gesture_control/
 │   │   ├── dynamic_gestures.py # Dominant direction swipe detector
 │   │   ├── recorder.py         # JSONL landmark recorder
 │   │   └── replayer.py         # Deterministic JSONL mock stream player
+│   ├── fantasy/
+│   │   ├── engine.py           # IDLE/CHARGING/ACTIVE/COOLDOWN effect FSM
+│   │   ├── mode.py             # Mode driver, isolated from the OS event APIs
+│   │   ├── sound.py            # Non-blocking afplay sound player, with a mock
+│   │   └── effects/            # Seeded Chidori and Rasengan renderers
 │   ├── ui/
 │   │   └── hud.py              # OpenCV real-time telemetry HUD overlay
 │   └── main.py                 # Integrated application loop & CLI
-└── tests/                      # 529 automated tests (100% passing)
+└── tests/                      # 719 automated tests (100% passing)
 ```
 
 ---
@@ -98,15 +104,22 @@ Because this tool drives native mouse and keyboard events on macOS, your termina
 .venv/bin/python -m src.main --mode mouse
 ```
 
-#### Presentation Mode (Keynote / Slides):
+#### Swap Mode (Desktops / Spaces):
 ```bash
-.venv/bin/python -m src.main --mode presentation
+.venv/bin/python -m src.main --mode swap
 ```
+`--mode presentation` still works as an alias.
 
 #### Media Mode (Volume & Play/Pause):
 ```bash
 .venv/bin/python -m src.main --mode media
 ```
+
+#### Fantasy Mode (Chidori & Rasengan):
+```bash
+.venv/bin/python -m src.main --mode fantasy
+```
+Add `--no-sound` to mute it. Replay and `--headless` runs are always silent.
 
 #### Recording a Session:
 ```bash
@@ -125,20 +138,69 @@ Because this tool drives native mouse and keyboard events on macOS, your termina
 
 ---
 
-## ⌨️ Interactive Controls & Gestures
+## ⌨️ Gestures & Controls by Mode
+
+### 🌐 Global Controls (Available in All Modes)
 
 | Gesture / Key | Action | Function |
 |---|---|---|
-| 🖖 **3-Finger (W-Pose)** | Hold 0.5s | Cycle mode (`MOUSE` $\to$ `PRESENTATION` $\to$ `MEDIA`) with HUD progress fill |
-| ✊ **Fist** | Hold | Clutch mode (freeze cursor tracking to reposition hand) |
+| 🖖 **3-Finger (W-Pose)** | Hold 0.5s | Cycle mode (`MOUSE` $\to$ `SWAP` $\to$ `MEDIA` $\to$ `FANTASY`) with visual progress ring |
 | `m` | Key press | Backup keyboard shortcut to switch operational mode |
-| `q` or `ESC` | Key press | Safe exit and clean release of all mouse buttons / keys |
+| `q` or `ESC` | Key press | Safe exit and clean hardware release of all mouse buttons / keys |
+
+---
+
+### 1. 🖱️ Mouse Mode (`--mode mouse`)
+
+| Gesture | Movement / Trigger | Action |
+|---|---|---|
+| ☝️ **Pointing** | Move hand | Move on-screen cursor (Index MCP tracking + velocity acceleration) |
+| 🤏 **Index Pinch** | Thumb + Index touch | **Left Click** / Hold to **Drag & Drop** |
+| ✌️🤏 **Middle Pinch** | Thumb + Middle touch | **Right Click** |
+| ✌️ **Two Fingers Extended** | Move up / down | **Two-finger Pixel Scroll** (with deadzone filter) |
+| ✊ **Fist (Clutch)** | Close all fingers | **Clutch Freeze** (locks cursor in place to reposition hand in air) |
+
+---
+
+### 2. 🖥️ Swap Mode (`--mode swap`)
+
+Requires the Mission Control shortcuts to be enabled in **System Settings > Keyboard > Keyboard Shortcuts > Mission Control**.
+
+| Gesture | Direction | Action |
+|---|---|---|
+| 🖐️➡️ **Swipe Right** | Quick swipe Right | **Next Space** (`Control + Right Arrow`) |
+| 🖐️⬅️ **Swipe Left** | Quick swipe Left | **Previous Space** (`Control + Left Arrow`) |
+| 🖐️⬆️ **Swipe Up** | Quick swipe Up | **Mission Control** (`Control + Up Arrow`) |
+
+---
+
+### 3. 🎵 Media Mode (`--mode media`)
+
+| Gesture | Direction / Pose | Action |
+|---|---|---|
+| 🖐️➡️ **Swipe Right** | Quick swipe Right | **Next Track** (`NX_KEYTYPE_NEXT`) |
+| 🖐️⬅️ **Swipe Left** | Quick swipe Left | **Previous Track** (`NX_KEYTYPE_PREVIOUS`) |
+| 🖐️⬆️ **Swipe Up** | Quick swipe Up | **Volume Up** (`NX_KEYTYPE_SOUND_UP`) |
+| 🖐️⬇️ **Swipe Down** | Quick swipe Down | **Volume Down** (`NX_KEYTYPE_SOUND_DOWN`) |
+| 👍 **Thumbs-Up** | Thumb pointing up | **Play / Pause Toggle** (`NX_KEYTYPE_PLAY`) |
+
+---
+
+### 4. ⚡ Fantasy Mode (`--mode fantasy`)
+
+> *Showcase & Easter Egg Mode — Sends 0 OS events.*
+
+| Gesture | Trigger | Visual Effect & Audio |
+|---|---|---|
+| ✊ **Fist** | Hold for 0.25s | **Chidori:** Blue/white procedural lightning arcs around the fist + authentic electric chirping sound |
+| 🖐️ **Open Palm** | Face camera for 0.25s | **Rasengan:** Rotating multi-layer chakra sphere & inward particles in palm + authentic wind vortex sound |
+| ✋ **Release / Open / Close** | Return to neutral | Effect immediately collapses / extinguishes and audio cuts off cleanly |
 
 ---
 
 ## 🧪 Running Automated Tests
 
-Run the full test suite of **529 automated unit and integration tests**:
+Run the full test suite of **719 automated unit and integration tests**:
 
 ```bash
 .venv/bin/pytest -v
@@ -147,5 +209,5 @@ Run the full test suite of **529 automated unit and integration tests**:
 ---
 
 ## 📜 Authorship
-- **Author:** Berkay Yağız Eren (<berkaybbgn@gmail.com>)
+- **Author:** Berkay Yağız Eren (<berkaybora2020@gmail.com>)
 - **License:** MIT

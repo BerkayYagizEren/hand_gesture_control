@@ -1,0 +1,5653 @@
+{
+ "meta": {
+  "benchmark": "tipgate",
+  "backend": "joints-yolo26n-full",
+  "clip": "20261219-165341_normal_s01",
+  "choose_repeat": 1,
+  "keep": 0.97,
+  "classifier": "rules, stateless (no voting)",
+  "app": {
+   "commit": "6f9c7ba0a82b57f30ce96ba8a39f860b1f69b0ed",
+   "dirty": true
+  },
+  "run_at": "2026-12-29T19:46:15+03:00"
+ },
+ "chosen_limit": 0.99,
+ "pinch_frames": {
+  "choosing_repeat": {
+   "real": 75,
+   "false": 322
+  },
+  "other_repeats": {
+   "real": 164,
+   "false": 228
+  }
+ },
+ "by_limit": {
+  "0.0": {
+   "choosing_repeat": {
+    "real": 75,
+    "false": 322
+   },
+   "other_repeats": {
+    "real": 164,
+    "false": 228
+   }
+  },
+  "0.5": {
+   "choosing_repeat": {
+    "real": 73,
+    "false": 221
+   },
+   "other_repeats": {
+    "real": 163,
+    "false": 183
+   }
+  },
+  "0.8": {
+   "choosing_repeat": {
+    "real": 73,
+    "false": 160
+   },
+   "other_repeats": {
+    "real": 163,
+    "false": 127
+   }
+  },
+  "0.9": {
+   "choosing_repeat": {
+    "real": 73,
+    "false": 98
+   },
+   "other_repeats": {
+    "real": 163,
+    "false": 77
+   }
+  },
+  "0.95": {
+   "choosing_repeat": {
+    "real": 73,
+    "false": 65
+   },
+   "other_repeats": {
+    "real": 163,
+    "false": 64
+   }
+  },
+  "0.97": {
+   "choosing_repeat": {
+    "real": 73,
+    "false": 45
+   },
+   "other_repeats": {
+    "real": 163,
+    "false": 60
+   }
+  },
+  "0.98": {
+   "choosing_repeat": {
+    "real": 73,
+    "false": 33
+   },
+   "other_repeats": {
+    "real": 163,
+    "false": 50
+   }
+  },
+  "0.99": {
+   "choosing_repeat": {
+    "real": 73,
+    "false": 20
+   },
+   "other_repeats": {
+    "real": 163,
+    "false": 39
+   }
+  },
+  "0.995": {
+   "choosing_repeat": {
+    "real": 72,
+    "false": 12
+   },
+   "other_repeats": {
+    "real": 154,
+    "false": 33
+   }
+  },
+  "0.998": {
+   "choosing_repeat": {
+    "real": 0,
+    "false": 0
+   },
+   "other_repeats": {
+    "real": 35,
+    "false": 3
+   }
+  }
+ },
+ "frames": [
+  {
+   "frame": 312,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.53419
+  },
+  {
+   "frame": 313,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.49728
+  },
+  {
+   "frame": 314,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.7079
+  },
+  {
+   "frame": 315,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.74867
+  },
+  {
+   "frame": 316,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82697
+  },
+  {
+   "frame": 317,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.8471
+  },
+  {
+   "frame": 318,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.94756
+  },
+  {
+   "frame": 319,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92993
+  },
+  {
+   "frame": 359,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.24543
+  },
+  {
+   "frame": 360,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.31206
+  },
+  {
+   "frame": 361,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.3896
+  },
+  {
+   "frame": 362,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.22456
+  },
+  {
+   "frame": 363,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.2528
+  },
+  {
+   "frame": 364,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.42897
+  },
+  {
+   "frame": 365,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.7769
+  },
+  {
+   "frame": 366,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.78854
+  },
+  {
+   "frame": 367,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.81024
+  },
+  {
+   "frame": 368,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82021
+  },
+  {
+   "frame": 369,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85765
+  },
+  {
+   "frame": 370,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.83759
+  },
+  {
+   "frame": 371,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85982
+  },
+  {
+   "frame": 372,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.81906
+  },
+  {
+   "frame": 373,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.65598
+  },
+  {
+   "frame": 374,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.48179
+  },
+  {
+   "frame": 375,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.3924
+  },
+  {
+   "frame": 408,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.33773
+  },
+  {
+   "frame": 441,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.29649
+  },
+  {
+   "frame": 442,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.32585
+  },
+  {
+   "frame": 443,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.30008
+  },
+  {
+   "frame": 444,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.31212
+  },
+  {
+   "frame": 445,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.3409
+  },
+  {
+   "frame": 446,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.28707
+  },
+  {
+   "frame": 447,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.25313
+  },
+  {
+   "frame": 448,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.23325
+  },
+  {
+   "frame": 449,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.23017
+  },
+  {
+   "frame": 450,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.23057
+  },
+  {
+   "frame": 451,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.24997
+  },
+  {
+   "frame": 452,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.24155
+  },
+  {
+   "frame": 453,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.27446
+  },
+  {
+   "frame": 454,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.27538
+  },
+  {
+   "frame": 588,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.38348
+  },
+  {
+   "frame": 589,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.38101
+  },
+  {
+   "frame": 590,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.38525
+  },
+  {
+   "frame": 593,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.8709
+  },
+  {
+   "frame": 594,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.87781
+  },
+  {
+   "frame": 595,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.83854
+  },
+  {
+   "frame": 597,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.88827
+  },
+  {
+   "frame": 716,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.61754
+  },
+  {
+   "frame": 985,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.0978
+  },
+  {
+   "frame": 987,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.05089
+  },
+  {
+   "frame": 991,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.73377
+  },
+  {
+   "frame": 992,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9005
+  },
+  {
+   "frame": 996,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.93405
+  },
+  {
+   "frame": 997,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90381
+  },
+  {
+   "frame": 998,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.64145
+  },
+  {
+   "frame": 1116,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85153
+  },
+  {
+   "frame": 1117,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85802
+  },
+  {
+   "frame": 1232,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.92013
+  },
+  {
+   "frame": 1233,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82808
+  },
+  {
+   "frame": 1235,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.44839
+  },
+  {
+   "frame": 1246,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.93855
+  },
+  {
+   "frame": 1247,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9497
+  },
+  {
+   "frame": 1248,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.89003
+  },
+  {
+   "frame": 1356,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.56623
+  },
+  {
+   "frame": 1357,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.58611
+  },
+  {
+   "frame": 1358,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.69839
+  },
+  {
+   "frame": 1359,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.7926
+  },
+  {
+   "frame": 1361,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.67861
+  },
+  {
+   "frame": 1362,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82825
+  },
+  {
+   "frame": 1363,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92888
+  },
+  {
+   "frame": 1473,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9253
+  },
+  {
+   "frame": 1474,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.73675
+  },
+  {
+   "frame": 1476,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72172
+  },
+  {
+   "frame": 1477,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.71637
+  },
+  {
+   "frame": 1478,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.69605
+  },
+  {
+   "frame": 1479,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72035
+  },
+  {
+   "frame": 1481,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.73897
+  },
+  {
+   "frame": 1482,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.6096
+  },
+  {
+   "frame": 1484,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82484
+  },
+  {
+   "frame": 1485,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.77223
+  },
+  {
+   "frame": 1500,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.78376
+  },
+  {
+   "frame": 1501,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.88584
+  },
+  {
+   "frame": 1630,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.23676
+  },
+  {
+   "frame": 1632,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.53806
+  },
+  {
+   "frame": 1756,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80004
+  },
+  {
+   "frame": 1757,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.89189
+  },
+  {
+   "frame": 1877,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84085
+  },
+  {
+   "frame": 2016,
+   "repeat": 4,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.25901
+  },
+  {
+   "frame": 2348,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.30912
+  },
+  {
+   "frame": 2349,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.50066
+  },
+  {
+   "frame": 2351,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.81959
+  },
+  {
+   "frame": 2352,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.34821
+  },
+  {
+   "frame": 2353,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.39696
+  },
+  {
+   "frame": 2354,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.68742
+  },
+  {
+   "frame": 2452,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.14354
+  },
+  {
+   "frame": 2453,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.14813
+  },
+  {
+   "frame": 2456,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.61852
+  },
+  {
+   "frame": 2457,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.64317
+  },
+  {
+   "frame": 2458,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.57711
+  },
+  {
+   "frame": 2459,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.26292
+  },
+  {
+   "frame": 2460,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.26107
+  },
+  {
+   "frame": 2461,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.23723
+  },
+  {
+   "frame": 2462,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.17392
+  },
+  {
+   "frame": 2468,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.16083
+  },
+  {
+   "frame": 2469,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.44732
+  },
+  {
+   "frame": 2585,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.53733
+  },
+  {
+   "frame": 2602,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.42309
+  },
+  {
+   "frame": 2605,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.89851
+  },
+  {
+   "frame": 2606,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.67936
+  },
+  {
+   "frame": 2724,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.69442
+  },
+  {
+   "frame": 2725,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.60263
+  },
+  {
+   "frame": 2726,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.70154
+  },
+  {
+   "frame": 2728,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96792
+  },
+  {
+   "frame": 2845,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98556
+  },
+  {
+   "frame": 2846,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98149
+  },
+  {
+   "frame": 2855,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.76012
+  },
+  {
+   "frame": 3095,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72964
+  },
+  {
+   "frame": 3108,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.42896
+  },
+  {
+   "frame": 3109,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.66789
+  },
+  {
+   "frame": 3442,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.48385
+  },
+  {
+   "frame": 3443,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.27842
+  },
+  {
+   "frame": 3444,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80409
+  },
+  {
+   "frame": 3448,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.83221
+  },
+  {
+   "frame": 3449,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.17282
+  },
+  {
+   "frame": 3565,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90612
+  },
+  {
+   "frame": 3678,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99309
+  },
+  {
+   "frame": 3679,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9928
+  },
+  {
+   "frame": 3680,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99345
+  },
+  {
+   "frame": 3681,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99112
+  },
+  {
+   "frame": 3704,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.28817
+  },
+  {
+   "frame": 3807,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.36532
+  },
+  {
+   "frame": 3808,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.2957
+  },
+  {
+   "frame": 3810,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.75379
+  },
+  {
+   "frame": 3811,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.71515
+  },
+  {
+   "frame": 3812,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.87939
+  },
+  {
+   "frame": 3813,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9294
+  },
+  {
+   "frame": 3814,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.88032
+  },
+  {
+   "frame": 3815,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.89015
+  },
+  {
+   "frame": 3816,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.872
+  },
+  {
+   "frame": 3817,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.59686
+  },
+  {
+   "frame": 3945,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.30484
+  },
+  {
+   "frame": 3947,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72955
+  },
+  {
+   "frame": 3948,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85626
+  },
+  {
+   "frame": 3949,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.78286
+  },
+  {
+   "frame": 3950,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.88364
+  },
+  {
+   "frame": 3951,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96736
+  },
+  {
+   "frame": 3952,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96885
+  },
+  {
+   "frame": 3995,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72738
+  },
+  {
+   "frame": 3996,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82336
+  },
+  {
+   "frame": 3997,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.91272
+  },
+  {
+   "frame": 3998,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80361
+  },
+  {
+   "frame": 3999,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.71071
+  },
+  {
+   "frame": 4044,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.9959
+  },
+  {
+   "frame": 4048,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.99418
+  },
+  {
+   "frame": 4207,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.37493
+  },
+  {
+   "frame": 4208,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.15101
+  },
+  {
+   "frame": 4209,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.17514
+  },
+  {
+   "frame": 4211,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.27658
+  },
+  {
+   "frame": 4212,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.30519
+  },
+  {
+   "frame": 4213,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.37977
+  },
+  {
+   "frame": 4214,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.43976
+  },
+  {
+   "frame": 4215,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.44598
+  },
+  {
+   "frame": 4324,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.19485
+  },
+  {
+   "frame": 4325,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.14967
+  },
+  {
+   "frame": 4347,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9975
+  },
+  {
+   "frame": 4348,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99761
+  },
+  {
+   "frame": 4349,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99757
+  },
+  {
+   "frame": 4351,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99738
+  },
+  {
+   "frame": 4352,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99749
+  },
+  {
+   "frame": 4353,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99749
+  },
+  {
+   "frame": 4354,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99744
+  },
+  {
+   "frame": 4355,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99695
+  },
+  {
+   "frame": 4356,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9972
+  },
+  {
+   "frame": 4357,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99717
+  },
+  {
+   "frame": 4358,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99707
+  },
+  {
+   "frame": 4359,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.997
+  },
+  {
+   "frame": 4360,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99693
+  },
+  {
+   "frame": 4361,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99702
+  },
+  {
+   "frame": 4362,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99708
+  },
+  {
+   "frame": 4363,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99711
+  },
+  {
+   "frame": 4364,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99708
+  },
+  {
+   "frame": 4365,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99716
+  },
+  {
+   "frame": 4366,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99725
+  },
+  {
+   "frame": 4367,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99724
+  },
+  {
+   "frame": 4368,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99714
+  },
+  {
+   "frame": 4369,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99733
+  },
+  {
+   "frame": 4370,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9974
+  },
+  {
+   "frame": 4371,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99727
+  },
+  {
+   "frame": 4372,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9974
+  },
+  {
+   "frame": 4373,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99755
+  },
+  {
+   "frame": 4374,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99756
+  },
+  {
+   "frame": 4375,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99758
+  },
+  {
+   "frame": 4376,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99772
+  },
+  {
+   "frame": 4377,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9977
+  },
+  {
+   "frame": 4378,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99768
+  },
+  {
+   "frame": 4379,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99771
+  },
+  {
+   "frame": 4380,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99767
+  },
+  {
+   "frame": 4381,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99769
+  },
+  {
+   "frame": 4383,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99775
+  },
+  {
+   "frame": 4384,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9977
+  },
+  {
+   "frame": 4385,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99779
+  },
+  {
+   "frame": 4388,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99771
+  },
+  {
+   "frame": 4389,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9977
+  },
+  {
+   "frame": 4392,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99768
+  },
+  {
+   "frame": 4393,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99772
+  },
+  {
+   "frame": 4395,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99772
+  },
+  {
+   "frame": 4397,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99766
+  },
+  {
+   "frame": 4398,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99774
+  },
+  {
+   "frame": 4399,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99773
+  },
+  {
+   "frame": 4400,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99768
+  },
+  {
+   "frame": 4401,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99768
+  },
+  {
+   "frame": 4402,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99776
+  },
+  {
+   "frame": 4403,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99779
+  },
+  {
+   "frame": 4404,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99777
+  },
+  {
+   "frame": 4405,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99776
+  },
+  {
+   "frame": 4406,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99773
+  },
+  {
+   "frame": 4407,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99771
+  },
+  {
+   "frame": 4408,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99771
+  },
+  {
+   "frame": 4409,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99769
+  },
+  {
+   "frame": 4410,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9977
+  },
+  {
+   "frame": 4411,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99763
+  },
+  {
+   "frame": 4412,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99767
+  },
+  {
+   "frame": 4413,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99765
+  },
+  {
+   "frame": 4414,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99766
+  },
+  {
+   "frame": 4415,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99768
+  },
+  {
+   "frame": 4416,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99768
+  },
+  {
+   "frame": 4417,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99771
+  },
+  {
+   "frame": 4418,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99769
+  },
+  {
+   "frame": 4419,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9977
+  },
+  {
+   "frame": 4420,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99775
+  },
+  {
+   "frame": 4421,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99774
+  },
+  {
+   "frame": 4422,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99773
+  },
+  {
+   "frame": 4423,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99773
+  },
+  {
+   "frame": 4424,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99774
+  },
+  {
+   "frame": 4425,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99772
+  },
+  {
+   "frame": 4426,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99761
+  },
+  {
+   "frame": 4427,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99754
+  },
+  {
+   "frame": 4428,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99744
+  },
+  {
+   "frame": 4429,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99744
+  },
+  {
+   "frame": 4430,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99743
+  },
+  {
+   "frame": 4431,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99742
+  },
+  {
+   "frame": 4432,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99742
+  },
+  {
+   "frame": 4433,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9976
+  },
+  {
+   "frame": 4434,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99757
+  },
+  {
+   "frame": 4435,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99764
+  },
+  {
+   "frame": 4436,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99782
+  },
+  {
+   "frame": 4443,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9896
+  },
+  {
+   "frame": 4465,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.5279
+  },
+  {
+   "frame": 4466,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.31837
+  },
+  {
+   "frame": 4469,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.16287
+  },
+  {
+   "frame": 4588,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.18144
+  },
+  {
+   "frame": 4727,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85214
+  },
+  {
+   "frame": 4839,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80893
+  },
+  {
+   "frame": 4840,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80599
+  },
+  {
+   "frame": 4841,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.79866
+  },
+  {
+   "frame": 4842,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.79711
+  },
+  {
+   "frame": 4843,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.8279
+  },
+  {
+   "frame": 4844,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84421
+  },
+  {
+   "frame": 4845,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86572
+  },
+  {
+   "frame": 4846,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86134
+  },
+  {
+   "frame": 4847,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.73861
+  },
+  {
+   "frame": 4848,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.78771
+  },
+  {
+   "frame": 4849,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86188
+  },
+  {
+   "frame": 4850,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.94128
+  },
+  {
+   "frame": 4854,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9699
+  },
+  {
+   "frame": 4855,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.93666
+  },
+  {
+   "frame": 4856,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.9718
+  },
+  {
+   "frame": 4869,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80528
+  },
+  {
+   "frame": 4870,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84715
+  },
+  {
+   "frame": 4871,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84175
+  },
+  {
+   "frame": 4872,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.832
+  },
+  {
+   "frame": 4873,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85474
+  },
+  {
+   "frame": 4875,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.71713
+  },
+  {
+   "frame": 4876,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.70832
+  },
+  {
+   "frame": 4877,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.77658
+  },
+  {
+   "frame": 4878,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86207
+  },
+  {
+   "frame": 4879,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84971
+  },
+  {
+   "frame": 4880,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90175
+  },
+  {
+   "frame": 4881,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92212
+  },
+  {
+   "frame": 4882,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90647
+  },
+  {
+   "frame": 4883,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9026
+  },
+  {
+   "frame": 4901,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.93776
+  },
+  {
+   "frame": 4933,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92254
+  },
+  {
+   "frame": 4934,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92986
+  },
+  {
+   "frame": 4935,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.94003
+  },
+  {
+   "frame": 4936,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9292
+  },
+  {
+   "frame": 4937,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.91709
+  },
+  {
+   "frame": 4938,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.93299
+  },
+  {
+   "frame": 4939,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.91136
+  },
+  {
+   "frame": 4940,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.88177
+  },
+  {
+   "frame": 4941,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.79307
+  },
+  {
+   "frame": 4942,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72143
+  },
+  {
+   "frame": 4943,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.78895
+  },
+  {
+   "frame": 4958,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99093
+  },
+  {
+   "frame": 4960,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98222
+  },
+  {
+   "frame": 4962,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98004
+  },
+  {
+   "frame": 4963,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9884
+  },
+  {
+   "frame": 4964,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97882
+  },
+  {
+   "frame": 4965,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98053
+  },
+  {
+   "frame": 4966,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98531
+  },
+  {
+   "frame": 4967,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98351
+  },
+  {
+   "frame": 4968,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98229
+  },
+  {
+   "frame": 4969,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98017
+  },
+  {
+   "frame": 4970,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97592
+  },
+  {
+   "frame": 4971,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98482
+  },
+  {
+   "frame": 4972,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9783
+  },
+  {
+   "frame": 4973,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96739
+  },
+  {
+   "frame": 4974,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97546
+  },
+  {
+   "frame": 4975,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9744
+  },
+  {
+   "frame": 4976,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97162
+  },
+  {
+   "frame": 4977,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96796
+  },
+  {
+   "frame": 4978,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97033
+  },
+  {
+   "frame": 4979,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97322
+  },
+  {
+   "frame": 4980,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96757
+  },
+  {
+   "frame": 4981,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96813
+  },
+  {
+   "frame": 4982,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.95822
+  },
+  {
+   "frame": 4983,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.95848
+  },
+  {
+   "frame": 4984,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.95765
+  },
+  {
+   "frame": 4985,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.95498
+  },
+  {
+   "frame": 4986,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.95196
+  },
+  {
+   "frame": 4987,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.95941
+  },
+  {
+   "frame": 4988,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96
+  },
+  {
+   "frame": 4989,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.95661
+  },
+  {
+   "frame": 4990,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96441
+  },
+  {
+   "frame": 4991,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96291
+  },
+  {
+   "frame": 4992,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97
+  },
+  {
+   "frame": 4993,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97028
+  },
+  {
+   "frame": 4994,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96904
+  },
+  {
+   "frame": 4995,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9666
+  },
+  {
+   "frame": 4996,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98225
+  },
+  {
+   "frame": 4997,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97409
+  },
+  {
+   "frame": 4998,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.94176
+  },
+  {
+   "frame": 4999,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.94683
+  },
+  {
+   "frame": 5000,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90295
+  },
+  {
+   "frame": 5001,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84916
+  },
+  {
+   "frame": 5002,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.88129
+  },
+  {
+   "frame": 5003,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80619
+  },
+  {
+   "frame": 5004,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.7628
+  },
+  {
+   "frame": 5005,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.42728
+  },
+  {
+   "frame": 5006,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.4457
+  },
+  {
+   "frame": 5007,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.28131
+  },
+  {
+   "frame": 5008,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.23939
+  },
+  {
+   "frame": 5026,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.24969
+  },
+  {
+   "frame": 5027,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.08653
+  },
+  {
+   "frame": 5028,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.11585
+  },
+  {
+   "frame": 5033,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.25654
+  },
+  {
+   "frame": 5034,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.15977
+  },
+  {
+   "frame": 5035,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.15717
+  },
+  {
+   "frame": 5036,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.45027
+  },
+  {
+   "frame": 5037,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.38619
+  },
+  {
+   "frame": 5038,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.40441
+  },
+  {
+   "frame": 5039,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.45278
+  },
+  {
+   "frame": 5040,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.43747
+  },
+  {
+   "frame": 5041,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.42707
+  },
+  {
+   "frame": 5042,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.42812
+  },
+  {
+   "frame": 5043,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.39162
+  },
+  {
+   "frame": 5044,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.41893
+  },
+  {
+   "frame": 5045,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.31915
+  },
+  {
+   "frame": 5141,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.15877
+  },
+  {
+   "frame": 5142,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.21955
+  },
+  {
+   "frame": 5164,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99374
+  },
+  {
+   "frame": 5257,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99509
+  },
+  {
+   "frame": 5258,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99439
+  },
+  {
+   "frame": 5259,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99225
+  },
+  {
+   "frame": 5266,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.89924
+  },
+  {
+   "frame": 5267,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.52718
+  },
+  {
+   "frame": 5268,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.33878
+  },
+  {
+   "frame": 5279,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82639
+  },
+  {
+   "frame": 5518,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.91311
+  },
+  {
+   "frame": 5520,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82186
+  },
+  {
+   "frame": 5521,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.39185
+  },
+  {
+   "frame": 5522,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.2571
+  },
+  {
+   "frame": 5537,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.78102
+  },
+  {
+   "frame": 5666,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85046
+  },
+  {
+   "frame": 5787,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.871
+  },
+  {
+   "frame": 5788,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92094
+  },
+  {
+   "frame": 5789,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92342
+  },
+  {
+   "frame": 5917,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.37209
+  },
+  {
+   "frame": 5920,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.70546
+  },
+  {
+   "frame": 6014,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.71805
+  },
+  {
+   "frame": 6039,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.87261
+  },
+  {
+   "frame": 6040,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92498
+  },
+  {
+   "frame": 6041,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96938
+  },
+  {
+   "frame": 6042,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96941
+  },
+  {
+   "frame": 6043,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.71081
+  },
+  {
+   "frame": 6370,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.83418
+  },
+  {
+   "frame": 6371,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90814
+  },
+  {
+   "frame": 6372,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90996
+  },
+  {
+   "frame": 6373,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80718
+  },
+  {
+   "frame": 6374,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.77276
+  },
+  {
+   "frame": 6498,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.16746
+  },
+  {
+   "frame": 6499,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.63388
+  },
+  {
+   "frame": 6752,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.3509
+  },
+  {
+   "frame": 6763,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99803
+  },
+  {
+   "frame": 6765,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99817
+  },
+  {
+   "frame": 6766,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99787
+  },
+  {
+   "frame": 6768,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99815
+  },
+  {
+   "frame": 6769,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99826
+  },
+  {
+   "frame": 6770,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99835
+  },
+  {
+   "frame": 6771,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99835
+  },
+  {
+   "frame": 6772,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9984
+  },
+  {
+   "frame": 6773,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99834
+  },
+  {
+   "frame": 6774,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99838
+  },
+  {
+   "frame": 6775,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99835
+  },
+  {
+   "frame": 6776,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99824
+  },
+  {
+   "frame": 6777,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99804
+  },
+  {
+   "frame": 6778,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99806
+  },
+  {
+   "frame": 6779,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99798
+  },
+  {
+   "frame": 6780,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99782
+  },
+  {
+   "frame": 6781,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99798
+  },
+  {
+   "frame": 6782,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99782
+  },
+  {
+   "frame": 6783,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99793
+  },
+  {
+   "frame": 6784,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99785
+  },
+  {
+   "frame": 6785,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99766
+  },
+  {
+   "frame": 6786,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9976
+  },
+  {
+   "frame": 6787,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99755
+  },
+  {
+   "frame": 6788,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99802
+  },
+  {
+   "frame": 6789,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99793
+  },
+  {
+   "frame": 6790,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6791,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99783
+  },
+  {
+   "frame": 6792,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99784
+  },
+  {
+   "frame": 6793,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99793
+  },
+  {
+   "frame": 6794,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99794
+  },
+  {
+   "frame": 6795,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99794
+  },
+  {
+   "frame": 6796,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99792
+  },
+  {
+   "frame": 6797,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99791
+  },
+  {
+   "frame": 6798,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6799,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6800,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6801,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6802,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99797
+  },
+  {
+   "frame": 6803,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6804,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99798
+  },
+  {
+   "frame": 6805,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99801
+  },
+  {
+   "frame": 6806,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99802
+  },
+  {
+   "frame": 6807,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99797
+  },
+  {
+   "frame": 6808,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99801
+  },
+  {
+   "frame": 6809,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99804
+  },
+  {
+   "frame": 6810,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99803
+  },
+  {
+   "frame": 6811,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99803
+  },
+  {
+   "frame": 6812,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6813,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6814,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99802
+  },
+  {
+   "frame": 6815,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6816,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6817,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6818,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.998
+  },
+  {
+   "frame": 6819,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99801
+  },
+  {
+   "frame": 6820,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99801
+  },
+  {
+   "frame": 6821,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99802
+  },
+  {
+   "frame": 6822,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99798
+  },
+  {
+   "frame": 6823,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6824,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99796
+  },
+  {
+   "frame": 6825,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99794
+  },
+  {
+   "frame": 6826,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99796
+  },
+  {
+   "frame": 6827,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6828,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99797
+  },
+  {
+   "frame": 6829,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6830,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99797
+  },
+  {
+   "frame": 6831,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99798
+  },
+  {
+   "frame": 6832,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6833,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99797
+  },
+  {
+   "frame": 6834,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6835,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99797
+  },
+  {
+   "frame": 6836,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6837,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99793
+  },
+  {
+   "frame": 6838,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99793
+  },
+  {
+   "frame": 6839,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6840,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99796
+  },
+  {
+   "frame": 6841,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99802
+  },
+  {
+   "frame": 6842,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99801
+  },
+  {
+   "frame": 6843,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99805
+  },
+  {
+   "frame": 6844,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99803
+  },
+  {
+   "frame": 6845,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99803
+  },
+  {
+   "frame": 6846,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99802
+  },
+  {
+   "frame": 6847,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.998
+  },
+  {
+   "frame": 6848,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99799
+  },
+  {
+   "frame": 6849,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99795
+  },
+  {
+   "frame": 6850,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99796
+  },
+  {
+   "frame": 6851,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99792
+  },
+  {
+   "frame": 6852,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99792
+  },
+  {
+   "frame": 6853,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99791
+  },
+  {
+   "frame": 6854,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9979
+  },
+  {
+   "frame": 6855,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99786
+  },
+  {
+   "frame": 6856,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99788
+  },
+  {
+   "frame": 6857,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99785
+  },
+  {
+   "frame": 6858,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99788
+  },
+  {
+   "frame": 6859,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99732
+  },
+  {
+   "frame": 6860,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99723
+  },
+  {
+   "frame": 6861,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99596
+  },
+  {
+   "frame": 6862,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99392
+  },
+  {
+   "frame": 6863,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98318
+  },
+  {
+   "frame": 6864,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97857
+  },
+  {
+   "frame": 6883,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86314
+  },
+  {
+   "frame": 6884,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.87705
+  },
+  {
+   "frame": 6885,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90888
+  },
+  {
+   "frame": 7019,
+   "repeat": 2,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99404
+  },
+  {
+   "frame": 7155,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.44627
+  },
+  {
+   "frame": 7156,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72382
+  },
+  {
+   "frame": 7157,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.81371
+  },
+  {
+   "frame": 7158,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84775
+  },
+  {
+   "frame": 7159,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.7065
+  },
+  {
+   "frame": 7233,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.35154
+  },
+  {
+   "frame": 7234,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.34335
+  },
+  {
+   "frame": 7679,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.4076
+  },
+  {
+   "frame": 7680,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.45279
+  },
+  {
+   "frame": 7681,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.75433
+  },
+  {
+   "frame": 7682,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86665
+  },
+  {
+   "frame": 7683,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92234
+  },
+  {
+   "frame": 7684,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90503
+  },
+  {
+   "frame": 7685,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82374
+  },
+  {
+   "frame": 7703,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.34017
+  },
+  {
+   "frame": 7704,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72766
+  },
+  {
+   "frame": 7705,
+   "repeat": 2,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.2848
+  },
+  {
+   "frame": 7706,
+   "repeat": 2,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.37344
+  },
+  {
+   "frame": 7707,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.73149
+  },
+  {
+   "frame": 7812,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.36121
+  },
+  {
+   "frame": 7814,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.4887
+  },
+  {
+   "frame": 7940,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.33532
+  },
+  {
+   "frame": 7950,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.45069
+  },
+  {
+   "frame": 7955,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.65508
+  },
+  {
+   "frame": 8207,
+   "repeat": 2,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.23932
+  },
+  {
+   "frame": 8208,
+   "repeat": 2,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.31395
+  },
+  {
+   "frame": 8308,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.32449
+  },
+  {
+   "frame": 8309,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.60192
+  },
+  {
+   "frame": 8310,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.65852
+  },
+  {
+   "frame": 8311,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.73831
+  },
+  {
+   "frame": 8312,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86616
+  },
+  {
+   "frame": 8313,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90966
+  },
+  {
+   "frame": 8314,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96669
+  },
+  {
+   "frame": 8315,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98184
+  },
+  {
+   "frame": 8316,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98344
+  },
+  {
+   "frame": 8317,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98177
+  },
+  {
+   "frame": 8318,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97544
+  },
+  {
+   "frame": 8319,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97505
+  },
+  {
+   "frame": 8320,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98244
+  },
+  {
+   "frame": 8321,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98659
+  },
+  {
+   "frame": 8322,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85171
+  },
+  {
+   "frame": 8323,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.53828
+  },
+  {
+   "frame": 8331,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.22358
+  },
+  {
+   "frame": 8462,
+   "repeat": 2,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.14039
+  },
+  {
+   "frame": 8465,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.83546
+  },
+  {
+   "frame": 8466,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82476
+  },
+  {
+   "frame": 8584,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.55358
+  },
+  {
+   "frame": 8585,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.71051
+  },
+  {
+   "frame": 8588,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.70668
+  },
+  {
+   "frame": 8589,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.845
+  },
+  {
+   "frame": 8590,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.88855
+  },
+  {
+   "frame": 8594,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98035
+  },
+  {
+   "frame": 8595,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98573
+  },
+  {
+   "frame": 8596,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98707
+  },
+  {
+   "frame": 8698,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.75434
+  },
+  {
+   "frame": 8716,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.30501
+  },
+  {
+   "frame": 8717,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82691
+  },
+  {
+   "frame": 8832,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.73724
+  },
+  {
+   "frame": 8833,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.76816
+  },
+  {
+   "frame": 8837,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84744
+  },
+  {
+   "frame": 8838,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.89207
+  },
+  {
+   "frame": 8839,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.64447
+  },
+  {
+   "frame": 8865,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.44641
+  },
+  {
+   "frame": 8866,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.44757
+  },
+  {
+   "frame": 8903,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.3665
+  },
+  {
+   "frame": 8909,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.47818
+  },
+  {
+   "frame": 8910,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.45012
+  },
+  {
+   "frame": 8911,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.41417
+  },
+  {
+   "frame": 8912,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.47041
+  },
+  {
+   "frame": 8913,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.45117
+  },
+  {
+   "frame": 8998,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.48581
+  },
+  {
+   "frame": 9015,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.48903
+  },
+  {
+   "frame": 9016,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82733
+  },
+  {
+   "frame": 9017,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.89844
+  },
+  {
+   "frame": 9018,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90866
+  },
+  {
+   "frame": 9019,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.93841
+  },
+  {
+   "frame": 9020,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86092
+  },
+  {
+   "frame": 9144,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.3772
+  },
+  {
+   "frame": 9256,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.60834
+  },
+  {
+   "frame": 9272,
+   "repeat": 2,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.06809
+  },
+  {
+   "frame": 9508,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.61186
+  },
+  {
+   "frame": 9509,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.55684
+  },
+  {
+   "frame": 9510,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.20185
+  },
+  {
+   "frame": 9525,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.87089
+  },
+  {
+   "frame": 9528,
+   "repeat": 2,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84893
+  },
+  {
+   "frame": 9780,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.77142
+  },
+  {
+   "frame": 9782,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90038
+  },
+  {
+   "frame": 9784,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80421
+  },
+  {
+   "frame": 9786,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.70334
+  },
+  {
+   "frame": 10036,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.67525
+  },
+  {
+   "frame": 10037,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.48424
+  },
+  {
+   "frame": 10039,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80533
+  },
+  {
+   "frame": 10334,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.45428
+  },
+  {
+   "frame": 10335,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86785
+  },
+  {
+   "frame": 10336,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.8602
+  },
+  {
+   "frame": 10571,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.89986
+  },
+  {
+   "frame": 10593,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.62594
+  },
+  {
+   "frame": 10594,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.8081
+  },
+  {
+   "frame": 10595,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85076
+  },
+  {
+   "frame": 10596,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.82206
+  },
+  {
+   "frame": 10597,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.77676
+  },
+  {
+   "frame": 10732,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.9927
+  },
+  {
+   "frame": 10733,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99401
+  },
+  {
+   "frame": 10734,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99326
+  },
+  {
+   "frame": 10735,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99449
+  },
+  {
+   "frame": 10736,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99337
+  },
+  {
+   "frame": 10737,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99322
+  },
+  {
+   "frame": 10738,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99287
+  },
+  {
+   "frame": 10740,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": true,
+   "tips": 0.99333
+  },
+  {
+   "frame": 10822,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.99244
+  },
+  {
+   "frame": 10823,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.99468
+  },
+  {
+   "frame": 10846,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.62986
+  },
+  {
+   "frame": 10850,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.80753
+  },
+  {
+   "frame": 10980,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.55225
+  },
+  {
+   "frame": 10981,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.67435
+  },
+  {
+   "frame": 11083,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.96215
+  },
+  {
+   "frame": 11084,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.9742
+  },
+  {
+   "frame": 11106,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.87806
+  },
+  {
+   "frame": 11248,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99786
+  },
+  {
+   "frame": 11249,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99767
+  },
+  {
+   "frame": 11250,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99745
+  },
+  {
+   "frame": 11251,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9973
+  },
+  {
+   "frame": 11252,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99784
+  },
+  {
+   "frame": 11253,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 11254,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9981
+  },
+  {
+   "frame": 11255,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99816
+  },
+  {
+   "frame": 11256,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99799
+  },
+  {
+   "frame": 11257,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99792
+  },
+  {
+   "frame": 11258,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99788
+  },
+  {
+   "frame": 11259,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99774
+  },
+  {
+   "frame": 11260,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99778
+  },
+  {
+   "frame": 11261,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99771
+  },
+  {
+   "frame": 11262,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99779
+  },
+  {
+   "frame": 11263,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99768
+  },
+  {
+   "frame": 11264,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99775
+  },
+  {
+   "frame": 11265,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99754
+  },
+  {
+   "frame": 11266,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99763
+  },
+  {
+   "frame": 11267,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99746
+  },
+  {
+   "frame": 11268,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99771
+  },
+  {
+   "frame": 11269,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99792
+  },
+  {
+   "frame": 11270,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99812
+  },
+  {
+   "frame": 11271,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99811
+  },
+  {
+   "frame": 11272,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99808
+  },
+  {
+   "frame": 11273,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99777
+  },
+  {
+   "frame": 11274,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99775
+  },
+  {
+   "frame": 11275,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99751
+  },
+  {
+   "frame": 11276,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99748
+  },
+  {
+   "frame": 11277,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99746
+  },
+  {
+   "frame": 11278,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99715
+  },
+  {
+   "frame": 11279,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99647
+  },
+  {
+   "frame": 11280,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99667
+  },
+  {
+   "frame": 11281,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99683
+  },
+  {
+   "frame": 11282,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99674
+  },
+  {
+   "frame": 11283,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.997
+  },
+  {
+   "frame": 11284,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99691
+  },
+  {
+   "frame": 11285,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99674
+  },
+  {
+   "frame": 11286,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99671
+  },
+  {
+   "frame": 11287,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99683
+  },
+  {
+   "frame": 11288,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99689
+  },
+  {
+   "frame": 11289,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99674
+  },
+  {
+   "frame": 11290,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99669
+  },
+  {
+   "frame": 11291,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99679
+  },
+  {
+   "frame": 11292,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99672
+  },
+  {
+   "frame": 11293,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99655
+  },
+  {
+   "frame": 11294,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99663
+  },
+  {
+   "frame": 11295,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99715
+  },
+  {
+   "frame": 11296,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99719
+  },
+  {
+   "frame": 11297,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99721
+  },
+  {
+   "frame": 11298,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99729
+  },
+  {
+   "frame": 11299,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99724
+  },
+  {
+   "frame": 11300,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99735
+  },
+  {
+   "frame": 11301,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99727
+  },
+  {
+   "frame": 11302,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99733
+  },
+  {
+   "frame": 11303,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99729
+  },
+  {
+   "frame": 11304,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9973
+  },
+  {
+   "frame": 11305,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99734
+  },
+  {
+   "frame": 11306,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99733
+  },
+  {
+   "frame": 11307,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99737
+  },
+  {
+   "frame": 11308,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99738
+  },
+  {
+   "frame": 11309,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99733
+  },
+  {
+   "frame": 11310,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99735
+  },
+  {
+   "frame": 11311,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99731
+  },
+  {
+   "frame": 11312,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99736
+  },
+  {
+   "frame": 11313,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99736
+  },
+  {
+   "frame": 11314,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99743
+  },
+  {
+   "frame": 11315,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99745
+  },
+  {
+   "frame": 11316,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9974
+  },
+  {
+   "frame": 11317,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.9974
+  },
+  {
+   "frame": 11318,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99739
+  },
+  {
+   "frame": 11319,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99737
+  },
+  {
+   "frame": 11320,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": true,
+   "tips": 0.99736
+  },
+  {
+   "frame": 11321,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99735
+  },
+  {
+   "frame": 11322,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99725
+  },
+  {
+   "frame": 11323,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99724
+  },
+  {
+   "frame": 11324,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99723
+  },
+  {
+   "frame": 11325,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99722
+  },
+  {
+   "frame": 11326,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99711
+  },
+  {
+   "frame": 11327,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99709
+  },
+  {
+   "frame": 11328,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99718
+  },
+  {
+   "frame": 11329,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99716
+  },
+  {
+   "frame": 11330,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99714
+  },
+  {
+   "frame": 11331,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99712
+  },
+  {
+   "frame": 11332,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99715
+  },
+  {
+   "frame": 11333,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99657
+  },
+  {
+   "frame": 11334,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99655
+  },
+  {
+   "frame": 11335,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99711
+  },
+  {
+   "frame": 11336,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99816
+  },
+  {
+   "frame": 11337,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99703
+  },
+  {
+   "frame": 11338,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99275
+  },
+  {
+   "frame": 11363,
+   "repeat": 1,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.29749
+  },
+  {
+   "frame": 11660,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.37601
+  },
+  {
+   "frame": 11791,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.58066
+  },
+  {
+   "frame": 11792,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.94575
+  },
+  {
+   "frame": 11911,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.54047
+  },
+  {
+   "frame": 11912,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85461
+  },
+  {
+   "frame": 11915,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.67036
+  },
+  {
+   "frame": 12168,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.83358
+  },
+  {
+   "frame": 12301,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.63274
+  },
+  {
+   "frame": 12428,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.19502
+  },
+  {
+   "frame": 12429,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.51412
+  },
+  {
+   "frame": 12430,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.6991
+  },
+  {
+   "frame": 12431,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.71971
+  },
+  {
+   "frame": 12432,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.69626
+  },
+  {
+   "frame": 12570,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.38954
+  },
+  {
+   "frame": 12571,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.54442
+  },
+  {
+   "frame": 12572,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.60243
+  },
+  {
+   "frame": 12573,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.67774
+  },
+  {
+   "frame": 12574,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.72917
+  },
+  {
+   "frame": 12575,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.92125
+  },
+  {
+   "frame": 12576,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97726
+  },
+  {
+   "frame": 12707,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98759
+  },
+  {
+   "frame": 12708,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97643
+  },
+  {
+   "frame": 12709,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.61691
+  },
+  {
+   "frame": 12718,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.83025
+  },
+  {
+   "frame": 12719,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.83012
+  },
+  {
+   "frame": 12720,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84977
+  },
+  {
+   "frame": 12721,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85217
+  },
+  {
+   "frame": 12722,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.851
+  },
+  {
+   "frame": 12723,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84063
+  },
+  {
+   "frame": 12724,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.8315
+  },
+  {
+   "frame": 12725,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.81469
+  },
+  {
+   "frame": 12726,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84466
+  },
+  {
+   "frame": 12727,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85906
+  },
+  {
+   "frame": 12728,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85711
+  },
+  {
+   "frame": 12731,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.72953
+  },
+  {
+   "frame": 12733,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.8458
+  },
+  {
+   "frame": 12734,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.86949
+  },
+  {
+   "frame": 12740,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.39543
+  },
+  {
+   "frame": 12741,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.48056
+  },
+  {
+   "frame": 12742,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.42546
+  },
+  {
+   "frame": 12743,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.44894
+  },
+  {
+   "frame": 12744,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.41595
+  },
+  {
+   "frame": 12745,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.41538
+  },
+  {
+   "frame": 12746,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.37859
+  },
+  {
+   "frame": 12747,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.28424
+  },
+  {
+   "frame": 12767,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.13232
+  },
+  {
+   "frame": 12890,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.84418
+  },
+  {
+   "frame": 13009,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.84378
+  },
+  {
+   "frame": 13010,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.75124
+  },
+  {
+   "frame": 13150,
+   "repeat": 1,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.32171
+  },
+  {
+   "frame": 13323,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.36844
+  },
+  {
+   "frame": 13325,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.87332
+  },
+  {
+   "frame": 13326,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.85307
+  },
+  {
+   "frame": 13327,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.78273
+  },
+  {
+   "frame": 13328,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.73829
+  },
+  {
+   "frame": 13329,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.76201
+  },
+  {
+   "frame": 13330,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.81041
+  },
+  {
+   "frame": 13462,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.979
+  },
+  {
+   "frame": 13579,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.3303
+  },
+  {
+   "frame": 13580,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.50879
+  },
+  {
+   "frame": 13581,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.74353
+  },
+  {
+   "frame": 13582,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.78922
+  },
+  {
+   "frame": 13590,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97343
+  },
+  {
+   "frame": 13591,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.8979
+  },
+  {
+   "frame": 13834,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.29867
+  },
+  {
+   "frame": 13835,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.15558
+  },
+  {
+   "frame": 13836,
+   "repeat": 3,
+   "pose": "MIDDLE_PINCH",
+   "real": false,
+   "tips": 0.45326
+  },
+  {
+   "frame": 13843,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97608
+  },
+  {
+   "frame": 13844,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.97396
+  },
+  {
+   "frame": 13845,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.90834
+  },
+  {
+   "frame": 13846,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.73262
+  },
+  {
+   "frame": 13961,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.42713
+  },
+  {
+   "frame": 13962,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.48096
+  },
+  {
+   "frame": 14068,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99446
+  },
+  {
+   "frame": 14069,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.99304
+  },
+  {
+   "frame": 14071,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.98937
+  },
+  {
+   "frame": 14077,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.7507
+  },
+  {
+   "frame": 14079,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.53411
+  },
+  {
+   "frame": 14080,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.23497
+  },
+  {
+   "frame": 14214,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.56748
+  },
+  {
+   "frame": 14217,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.61502
+  },
+  {
+   "frame": 14330,
+   "repeat": 3,
+   "pose": "PINCH",
+   "real": false,
+   "tips": 0.38918
+  }
+ ]
+}
