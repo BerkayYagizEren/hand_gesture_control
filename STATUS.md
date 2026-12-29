@@ -10,7 +10,7 @@ Erdem's session keeps this file current; teammates post their own updates in [`s
 
 | Who | Task | How |
 |---|---|---|
-| Berkay | Review the pull request to your repo when it opens (tonight) | GitHub |
+| Berkay | Review and merge [the pull request](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) | GitHub |
 | Everyone | Write your part of the report and slides from the result files | [Report page](docs/report/index.html), tables below |
 | Everyone | Post a short update in `status/<your-name>.md` when you finish something | [`status/README.md`](status/README.md) |
 
@@ -46,7 +46,7 @@ gesture detectors.
 | Full training of YOLO26n on the whole train split | Done (21 Dec, 12 epochs) |
 | Full training of YOLO26s on the whole train split | 5 of 9 epochs done; resumes when Colab gives an L4 again (refused all evening on 29 Dec) |
 | Hand-labelled joints, 200 frames | Done: Berkay labelled all 5 parts; every joint model scored on them |
-| Pull request to Berkay's repo | Tonight (29 Dec) |
+| Pull request to Berkay's repo | Open: [#1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) (29 Dec) |
 
 ## Results
 
@@ -257,7 +257,7 @@ Do not download the dataset onto a laptop: it is 128 GB, and everything we need 
 
 1. YOLO26s full: resume the last 4 of 9 epochs when Colab gives an L4 (about 8 h), then score it like YOLO26n (HaGRID
    test, MacBook speed, webcam clip, hand-labelled joints) and add it to the model menu, this file and the report.
-2. Pull request to Berkay's repo (tonight); Berkay reviews and merges. The YOLO26s results follow on the same branch.
+2. [Pull request #1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) to Berkay's repo; Berkay reviews and merges. The YOLO26s results follow on the same branch.
 3. Report and presentation: each work package owner writes their part from the result files.
 4. Optional, for a stronger benchmark: a second webcam take (dim light or far from the camera) and a second labeller.
 5. Not done: curled fingers (fist, thumbs up, middle pinch) are where our joints fail; more training data or epochs
