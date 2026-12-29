@@ -212,15 +212,19 @@ count unless the budget forces otherwise.
 
 ### 4. Resume after a session loss
 
-Unattended, on the server: create the session, start the resume, then sign in to Drive within 20 minutes (the
-session is stopped otherwise, so it does not bill while it waits):
+Unattended, on the server: create the session, start the resume, then sign in to Drive. The script waits up to
+DRIVE_MINUTES (here 20) for the mount before it sends anything else to the kernel, so the sign-in can start at once;
+every failure stops the session, so nothing bills unwatched:
 
 ```sh
-colab new -s hgfull-s2 --gpu L4
-setsid nohup training/colab/resume_full.sh hgfull-s2 joints-yolo26s-full 2.73 44.5 64 20 \
-  > training/colab/logs/resume-hgfull-s2.log 2>&1 < /dev/null &
-colab drivemount -s hgfull-s2      # Erdem: the Drive sign-in
+colab new -s hgfull-s3 --gpu L4
+setsid nohup training/colab/resume_full.sh hgfull-s3 joints-yolo26s-full 2.73 44.5 64 20 \
+  > training/colab/logs/resume-hgfull-s3.log 2>&1 < /dev/null &
+colab drivemount -s hgfull-s3      # Erdem: the Drive sign-in
 ```
+
+Before training it exports the epochs done so far as `export/<run>-e<N>.onnx` (`full_train bank`), so a session
+lost later still leaves a usable model.
 
 The same steps by hand:
 

@@ -22,9 +22,14 @@ for key in HG_TRAIN_SHARDS HG_DRIVE_DIR; do
   [ -n "${!key:-}" ] && ENV+=(--env "$key=${!key}")
 done
 
-stop_session() {  # a failed restore leaves a GPU session that is useless and still billing
+stop_session() {  # a failed restore leaves a GPU session that is useless and still billing; retried
   echo "stopping $SESSION so it does not bill while idle"
-  timeout 120 colab stop -s "$SESSION" </dev/null 2>&1 | tail -1
+  for _ in 1 2 3 4 5; do
+    timeout 120 colab stop -s "$SESSION" </dev/null >/dev/null 2>&1
+    sleep 10
+    colab sessions </dev/null 2>&1 | grep -q "\[$SESSION\]" || { echo "$SESSION stopped"; return 0; }
+  done
+  echo "COULD NOT STOP $SESSION: IT IS STILL BILLING (colab stop -s $SESSION)"; return 1
 }
 
 # The restore itself would wait up to 2 h for Drive; check the mount first, with a short limit.
