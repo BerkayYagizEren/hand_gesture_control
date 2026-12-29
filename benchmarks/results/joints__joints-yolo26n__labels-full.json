@@ -1,0 +1,505 @@
+{
+ "by_condition": {
+  "normal": {
+   "joints": 3445,
+   "joints_no_hand": 187,
+   "mean_error": 0.1005,
+   "mean_error_px": 8.58,
+   "median_error": 0.0255,
+   "pck": {
+    "0.05": 0.7588,
+    "0.1": 0.8911
+   },
+   "pck_all": {
+    "0.05": 0.7197,
+    "0.1": 0.8453
+   }
+  }
+ },
+ "by_target": {
+  "FIST": {
+   "joints": 99,
+   "joints_no_hand": 187,
+   "mean_error": 2.0883,
+   "mean_error_px": 153.24,
+   "median_error": 3.2028,
+   "pck": {
+    "0.05": 0.0101,
+    "0.1": 0.101
+   },
+   "pck_all": {
+    "0.05": 0.0035,
+    "0.1": 0.035
+   }
+  },
+  "MIDDLE_PINCH": {
+   "joints": 522,
+   "joints_no_hand": 0,
+   "mean_error": 0.0789,
+   "mean_error_px": 7.7,
+   "median_error": 0.0388,
+   "pck": {
+    "0.05": 0.5881,
+    "0.1": 0.7586
+   },
+   "pck_all": {
+    "0.05": 0.5881,
+    "0.1": 0.7586
+   }
+  },
+  "OPEN_PALM": {
+   "joints": 504,
+   "joints_no_hand": 0,
+   "mean_error": 0.0175,
+   "mean_error_px": 1.84,
+   "median_error": 0.0151,
+   "pck": {
+    "0.05": 0.9762,
+    "0.1": 1.0
+   },
+   "pck_all": {
+    "0.05": 0.9762,
+    "0.1": 1.0
+   }
+  },
+  "PINCH": {
+   "joints": 519,
+   "joints_no_hand": 0,
+   "mean_error": 0.0326,
+   "mean_error_px": 3.23,
+   "median_error": 0.0265,
+   "pck": {
+    "0.05": 0.8671,
+    "0.1": 0.9711
+   },
+   "pck_all": {
+    "0.05": 0.8671,
+    "0.1": 0.9711
+   }
+  },
+  "POINTING": {
+   "joints": 467,
+   "joints_no_hand": 0,
+   "mean_error": 0.03,
+   "mean_error_px": 2.82,
+   "median_error": 0.0246,
+   "pck": {
+    "0.05": 0.8394,
+    "0.1": 0.985
+   },
+   "pck_all": {
+    "0.05": 0.8394,
+    "0.1": 0.985
+   }
+  },
+  "THREE_FINGER": {
+   "joints": 546,
+   "joints_no_hand": 0,
+   "mean_error": 0.0272,
+   "mean_error_px": 2.76,
+   "median_error": 0.0215,
+   "pck": {
+    "0.05": 0.8608,
+    "0.1": 0.9963
+   },
+   "pck_all": {
+    "0.05": 0.8608,
+    "0.1": 0.9963
+   }
+  },
+  "THUMBS_UP": {
+   "joints": 288,
+   "joints_no_hand": 0,
+   "mean_error": 0.1126,
+   "mean_error_px": 13.02,
+   "median_error": 0.0944,
+   "pck": {
+    "0.05": 0.1493,
+    "0.1": 0.5278
+   },
+   "pck_all": {
+    "0.05": 0.1493,
+    "0.1": 0.5278
+   }
+  },
+  "TWO_FINGER": {
+   "joints": 500,
+   "joints_no_hand": 0,
+   "mean_error": 0.0223,
+   "mean_error_px": 2.39,
+   "median_error": 0.0182,
+   "pck": {
+    "0.05": 0.918,
+    "0.1": 1.0
+   },
+   "pck_all": {
+    "0.05": 0.918,
+    "0.1": 1.0
+   }
+  }
+ },
+ "frames": {
+  "evaluated": 183,
+  "labelled": 200,
+  "no_hand": 17,
+  "skipped": 0,
+  "unusable": 0
+ },
+ "meta": {
+  "app": {
+   "commit": "d0cd09888e25bfdd043173eaf39079ad210a0f7a",
+   "dirty": false
+  },
+  "backend": "joints-yolo26n",
+  "backend_label": "YOLO26n joints (ours)",
+  "benchmark": "joints",
+  "context": "backend run over each clip in order up to the last labelled frame",
+  "hand_match": "the returned hand with the smallest mean distance to the labels",
+  "label_mode": "full",
+  "label_version": "joints-v1",
+  "labellers": [
+   "Berkay"
+  ],
+  "labels_file": "labels-full.jsonl",
+  "labels_sha256": "9f6b26f781a1e1ae",
+  "normalizer": "longer side of the box around the human-labelled visible joints, pixels",
+  "result_version": 1,
+  "run_at": "2026-12-29T19:15:36+03:00"
+ },
+ "overall": {
+  "joints": 3445,
+  "joints_no_hand": 187,
+  "mean_error": 0.1005,
+  "mean_error_px": 8.58,
+  "median_error": 0.0255,
+  "pck": {
+   "0.05": 0.7588,
+   "0.1": 0.8911
+  },
+  "pck_all": {
+   "0.05": 0.7197,
+   "0.1": 0.8453
+  }
+ },
+ "per_joint": {
+  "INDEX_FINGER_DIP": {
+   "joints": 150,
+   "joints_no_hand": 0,
+   "mean_error": 0.0222,
+   "mean_error_px": 2.24,
+   "median_error": 0.0158,
+   "pck": {
+    "0.05": 0.9,
+    "0.1": 0.9667
+   },
+   "pck_all": {
+    "0.05": 0.9,
+    "0.1": 0.9667
+   }
+  },
+  "INDEX_FINGER_MCP": {
+   "joints": 180,
+   "joints_no_hand": 17,
+   "mean_error": 0.1408,
+   "mean_error_px": 11.37,
+   "median_error": 0.0342,
+   "pck": {
+    "0.05": 0.7667,
+    "0.1": 0.9278
+   },
+   "pck_all": {
+    "0.05": 0.7005,
+    "0.1": 0.8477
+   }
+  },
+  "INDEX_FINGER_PIP": {
+   "joints": 177,
+   "joints_no_hand": 17,
+   "mean_error": 0.1454,
+   "mean_error_px": 12.05,
+   "median_error": 0.0171,
+   "pck": {
+    "0.05": 0.7966,
+    "0.1": 0.8192
+   },
+   "pck_all": {
+    "0.05": 0.7268,
+    "0.1": 0.7474
+   }
+  },
+  "INDEX_FINGER_TIP": {
+   "joints": 150,
+   "joints_no_hand": 0,
+   "mean_error": 0.034,
+   "mean_error_px": 3.39,
+   "median_error": 0.0169,
+   "pck": {
+    "0.05": 0.8333,
+    "0.1": 0.9267
+   },
+   "pck_all": {
+    "0.05": 0.8333,
+    "0.1": 0.9267
+   }
+  },
+  "MIDDLE_FINGER_DIP": {
+   "joints": 148,
+   "joints_no_hand": 0,
+   "mean_error": 0.0507,
+   "mean_error_px": 4.97,
+   "median_error": 0.0169,
+   "pck": {
+    "0.05": 0.6892,
+    "0.1": 0.8311
+   },
+   "pck_all": {
+    "0.05": 0.6892,
+    "0.1": 0.8311
+   }
+  },
+  "MIDDLE_FINGER_MCP": {
+   "joints": 156,
+   "joints_no_hand": 17,
+   "mean_error": 0.154,
+   "mean_error_px": 12.38,
+   "median_error": 0.0321,
+   "pck": {
+    "0.05": 0.7244,
+    "0.1": 0.9487
+   },
+   "pck_all": {
+    "0.05": 0.6532,
+    "0.1": 0.8555
+   }
+  },
+  "MIDDLE_FINGER_PIP": {
+   "joints": 183,
+   "joints_no_hand": 17,
+   "mean_error": 0.1481,
+   "mean_error_px": 12.21,
+   "median_error": 0.0255,
+   "pck": {
+    "0.05": 0.6557,
+    "0.1": 0.776
+   },
+   "pck_all": {
+    "0.05": 0.6,
+    "0.1": 0.71
+   }
+  },
+  "MIDDLE_FINGER_TIP": {
+   "joints": 150,
+   "joints_no_hand": 0,
+   "mean_error": 0.0732,
+   "mean_error_px": 7.19,
+   "median_error": 0.0261,
+   "pck": {
+    "0.05": 0.7267,
+    "0.1": 0.8067
+   },
+   "pck_all": {
+    "0.05": 0.7267,
+    "0.1": 0.8067
+   }
+  },
+  "PINKY_DIP": {
+   "joints": 150,
+   "joints_no_hand": 0,
+   "mean_error": 0.0231,
+   "mean_error_px": 2.33,
+   "median_error": 0.0175,
+   "pck": {
+    "0.05": 0.8933,
+    "0.1": 1.0
+   },
+   "pck_all": {
+    "0.05": 0.8933,
+    "0.1": 1.0
+   }
+  },
+  "PINKY_MCP": {
+   "joints": 158,
+   "joints_no_hand": 17,
+   "mean_error": 0.1477,
+   "mean_error_px": 11.89,
+   "median_error": 0.0349,
+   "pck": {
+    "0.05": 0.6899,
+    "0.1": 0.9557
+   },
+   "pck_all": {
+    "0.05": 0.6229,
+    "0.1": 0.8629
+   }
+  },
+  "PINKY_PIP": {
+   "joints": 183,
+   "joints_no_hand": 17,
+   "mean_error": 0.1288,
+   "mean_error_px": 10.39,
+   "median_error": 0.0197,
+   "pck": {
+    "0.05": 0.8306,
+    "0.1": 0.8907
+   },
+   "pck_all": {
+    "0.05": 0.76,
+    "0.1": 0.815
+   }
+  },
+  "PINKY_TIP": {
+   "joints": 150,
+   "joints_no_hand": 0,
+   "mean_error": 0.0265,
+   "mean_error_px": 2.68,
+   "median_error": 0.0245,
+   "pck": {
+    "0.05": 0.9,
+    "0.1": 1.0
+   },
+   "pck_all": {
+    "0.05": 0.9,
+    "0.1": 1.0
+   }
+  },
+  "RING_FINGER_DIP": {
+   "joints": 150,
+   "joints_no_hand": 0,
+   "mean_error": 0.0445,
+   "mean_error_px": 4.36,
+   "median_error": 0.0213,
+   "pck": {
+    "0.05": 0.8267,
+    "0.1": 0.8533
+   },
+   "pck_all": {
+    "0.05": 0.8267,
+    "0.1": 0.8533
+   }
+  },
+  "RING_FINGER_MCP": {
+   "joints": 154,
+   "joints_no_hand": 17,
+   "mean_error": 0.149,
+   "mean_error_px": 11.88,
+   "median_error": 0.0307,
+   "pck": {
+    "0.05": 0.7597,
+    "0.1": 0.961
+   },
+   "pck_all": {
+    "0.05": 0.6842,
+    "0.1": 0.8655
+   }
+  },
+  "RING_FINGER_PIP": {
+   "joints": 183,
+   "joints_no_hand": 17,
+   "mean_error": 0.1362,
+   "mean_error_px": 11.11,
+   "median_error": 0.0256,
+   "pck": {
+    "0.05": 0.7978,
+    "0.1": 0.8798
+   },
+   "pck_all": {
+    "0.05": 0.73,
+    "0.1": 0.805
+   }
+  },
+  "RING_FINGER_TIP": {
+   "joints": 150,
+   "joints_no_hand": 0,
+   "mean_error": 0.068,
+   "mean_error_px": 6.64,
+   "median_error": 0.0229,
+   "pck": {
+    "0.05": 0.82,
+    "0.1": 0.8333
+   },
+   "pck_all": {
+    "0.05": 0.82,
+    "0.1": 0.8333
+   }
+  },
+  "THUMB_CMC": {
+   "joints": 150,
+   "joints_no_hand": 0,
+   "mean_error": 0.0229,
+   "mean_error_px": 2.3,
+   "median_error": 0.0222,
+   "pck": {
+    "0.05": 0.9733,
+    "0.1": 1.0
+   },
+   "pck_all": {
+    "0.05": 0.9733,
+    "0.1": 1.0
+   }
+  },
+  "THUMB_IP": {
+   "joints": 183,
+   "joints_no_hand": 17,
+   "mean_error": 0.1548,
+   "mean_error_px": 12.92,
+   "median_error": 0.0465,
+   "pck": {
+    "0.05": 0.5355,
+    "0.1": 0.8689
+   },
+   "pck_all": {
+    "0.05": 0.49,
+    "0.1": 0.795
+   }
+  },
+  "THUMB_MCP": {
+   "joints": 183,
+   "joints_no_hand": 17,
+   "mean_error": 0.1441,
+   "mean_error_px": 11.88,
+   "median_error": 0.0322,
+   "pck": {
+    "0.05": 0.7158,
+    "0.1": 0.8634
+   },
+   "pck_all": {
+    "0.05": 0.655,
+    "0.1": 0.79
+   }
+  },
+  "THUMB_TIP": {
+   "joints": 183,
+   "joints_no_hand": 17,
+   "mean_error": 0.1743,
+   "mean_error_px": 15.21,
+   "median_error": 0.0603,
+   "pck": {
+    "0.05": 0.3716,
+    "0.1": 0.776
+   },
+   "pck_all": {
+    "0.05": 0.34,
+    "0.1": 0.71
+   }
+  },
+  "WRIST": {
+   "joints": 174,
+   "joints_no_hand": 0,
+   "mean_error": 0.0452,
+   "mean_error_px": 4.9,
+   "median_error": 0.0225,
+   "pck": {
+    "0.05": 0.8506,
+    "0.1": 0.8908
+   },
+   "pck_all": {
+    "0.05": 0.8506,
+    "0.1": 0.8908
+   }
+  }
+ },
+ "thresholds": [
+  0.05,
+  0.1
+ ]
+}
