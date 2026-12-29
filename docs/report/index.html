@@ -58,7 +58,7 @@ nav a{color:var(--ink);flex:none}
 </head>
 <body>
 <header><div class="wrap">
-<h1>Our own hand-joint model is as accurate as MediaPipe on open hands, not yet on curled fingers</h1>
+<h1>Our own hand-joint model comes close to MediaPipe on open hands and falls well behind on curled fingers</h1>
 <p>Final results of the CENG391 hand gesture project. We trained our own 21-joint hand model on HaGRIDv2 and compared it with the MediaPipe API the app used, on the same data and the same MacBook: on joints clicked by hand, on 6,000 HaGRID test images of people never seen in training, and on a webcam take that runs the real app pipeline.</p>
 <div class="meta">29 Dec 2026, evening. Branch feat/model-benchmark. Every number comes from a file in benchmarks/results/ or training/results/pilots/. YOLO26s-pose, full is still training (5 of 9 epochs) and is added when it ends.</div>
 </div></header>
@@ -80,7 +80,7 @@ nav a{color:var(--ink);flex:none}
 </div>
 <h3>What this means</h3>
 <p>Training on the whole HaGRIDv2 train split (821,458 images) took our YOLO26n-pose from 72.0% to 81.9% of joints right and from 57.3% to 83.8% of poses right on the webcam take, against MediaPipe's 85.1%. It runs in real time on the MacBook.</p>
-<p>The gap to MediaPipe is almost all in curled fingers: on open palm, pinch, two and three fingers ours is within 3 points of MediaPipe; on fist it gets 11% of joints right (MediaPipe 68%), on thumbs up 56% (89%).</p>
+<p>Ours trails MediaPipe on every pose, but most of the gap is in curled fingers. On open palm, pinch, two and three fingers it is 1 to 3 points behind, on pointing 7. On fist it gets 11% of joints right (MediaPipe 68%), on thumbs up 56% (89%). Mean error is 3.6 px against MediaPipe's 1.8 px.</p>
 </div>
 </div>
 
@@ -89,7 +89,7 @@ nav a{color:var(--ink);flex:none}
 <div class="scroll"><table class="stack">
 <thead><tr><th>Question</th><th>Answer</th><th>Evidence</th></tr></thead>
 <tbody>
-<tr><td>Can our own joint model replace MediaPipe in the app?</td><td>For open-hand gestures and mouse control, yes: 83.8% of poses right (MediaPipe 85.1%), 25 of 33 actions hit (25), fewer wrong mouse actions (4 against 9) and no unwanted clicks at rest (MediaPipe 7). Not for right click: 1 of 3 middle pinches (MediaPipe 3 of 3).</td><td>Webcam clip, rule classifier</td></tr>
+<tr><td>Can our own joint model replace MediaPipe in the app?</td><td>For mouse control with open-hand gestures, yes: 83.8% of poses right (MediaPipe 85.1%), 25 of 33 actions hit (25), fewer wrong mouse actions (4 against 9) and no unwanted clicks at rest (MediaPipe 7). Not yet for right click: 1 of 3 middle pinches (MediaPipe 3 of 3). In media mode it does worse: 11 wrong media actions during tasks (MediaPipe 5) and 2 at rest (MediaPipe 0).</td><td>Webcam clip, rule classifier</td></tr>
 <tr><td>How accurate are its joints?</td><td>81.9% within 5% of the hand size, 90.9% within 10%; MediaPipe 93.5% and 98.8%. Mean error 3.6 px against 1.8 px.</td><td>200 hand-labelled frames</td></tr>
 <tr><td>Where does it fail?</td><td>Curled or hidden fingers: fist 11%, thumbs up 56%, middle pinch 73% of joints within 5% (MediaPipe 68%, 89%, 91%).</td><td>Hand-labelled frames, by pose</td></tr>
 <tr><td>Does it find hands MediaPipe misses?</td><td>Yes. On HaGRID test images every detector trained on HaGRID finds 98 to 99.8% of hands (F1 0.98 to 0.99); MediaPipe finds 86.5%, and only 66.7% of small, far-away hands.</td><td>6,000 HaGRID test images</td></tr>
@@ -119,7 +119,7 @@ nav a{color:var(--ink);flex:none}
 <div class="scroll"><table class="stack">
 <thead><tr><th>Model</th><th>Box mAP50-95</th><th>Joint mAP50-95</th><th>Mac ms per frame</th><th>Mac fps</th><th>Hand found</th><th>Hand found, pose frames</th><th>Poses right, rules / learned</th><th>Actions hit of 33, rules / learned</th><th>Unwanted mouse actions at rest, rules / learned</th><th>Middle pinch hit</th></tr></thead>
 <tbody id="jointtab"></tbody></table></div>
-<p class="note">Box and joint mAP: HaGRID test images (Ultralytics). Rules = the app's hand-written classifier; learned = the MLP below, trained on MediaPipe's joints. Wrong mouse actions during tasks (rules): MediaPipe 9, YOLO26n full 4, YOLO26n pilot 21, YOLO26s pilot 33, YOLO11n pilot 48.</p>
+<p class="note">Box and joint mAP: HaGRID test images (Ultralytics). Rules = the app's hand-written classifier; learned = the MLP below, trained on MediaPipe's joints. Wrong mouse actions during tasks (rules): MediaPipe 9, YOLO26n full 4, YOLO26n pilot 21, YOLO26s pilot 33, YOLO11n pilot 48. Wrong media actions (rules), during tasks / at rest: MediaPipe 5 / 0, YOLO26n full 11 / 2.</p>
 <h3>Wrong clicks: a pinch needs fingertips the model is sure of</h3>
 <p>The full YOLO26n first fired 30 wrong mouse actions during tasks and 8 unwanted clicks at rest, almost all left clicks from brief false pinches. On those frames the model is unsure where the thumb or index tip is: their keypoint confidence is mostly below 0.99, on real pinches 0.997 or more, while the pinch distance does not separate the two. A pinch is now called only when both fingertips are at 0.99 or above (on for this model only). The limit was chosen on the take's first repeat and checked on repeats 2 and 3. Result: 4 wrong mouse actions during tasks, 0 unwanted clicks at rest, every pinch still hit. A code review found that an unsure fingertip could swap a right click for a left click when both fingers were near the thumb; the closer finger now picks the click first (no change on the take).</p>
 </section>

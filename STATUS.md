@@ -77,7 +77,7 @@ Joints within 5%, by the pose the frame was prompted for:
 | YOLO26n, full | 97% | 92% | 95% | 95% | 95% | 73% | 56% | 11% |
 | YOLO26s, pilot | 99% | 89% | 93% | 94% | 89% | 68% | 47% | 10% |
 
-What this shows: with open fingers our full model is about as accurate as MediaPipe. It fails where fingers are curled
+What this shows: with open fingers our full model comes close to MediaPipe (1 to 3 points behind, 7 on pointing). It fails where fingers are curled
 or hidden (fist, thumbs up, middle pinch): that is also why it hits the middle pinch (right click) only 1 of 3 times on
 the clip. Limits: one labeller (no second labeller to check his clicks against), one person's hand, one clip, normal
 light. The labels are genuine: on hard frames (fist, thumbs up) the clicks follow the visible knuckles and differ from
@@ -97,7 +97,8 @@ Files: `training/results/pilots/joints-yolo26n-full.json`, `benchmarks/results/*
 | YOLO26s, pilot | 0.587 | 0.833 | 79.2% | 31 fps | 99.0% | 74.0% | 26 of 33 | 1 of 3 |
 
 Clip numbers use the app's rule classifier. With the learned classifier the full model gets 70.0% of poses right, so
-the rules stay the better choice for our joints.
+the rules stay the better choice for our joints. Media mode is the full model's weak side: 11 wrong media actions
+during tasks (MediaPipe 5) and 2 at rest (MediaPipe 0).
 
 Wrong clicks fixed (22 Dec): the full model first fired 30 wrong mouse actions during tasks (MediaPipe 9) and 8
 unwanted clicks at rest (MediaPipe 7), almost all left clicks from brief false pinches. On those frames the model is
