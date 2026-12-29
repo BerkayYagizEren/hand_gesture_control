@@ -1,7 +1,7 @@
 # Status: our own hand-joint model, benchmark and model selector
 
 Branch [`feat/model-benchmark`](https://github.com/erdemylmaz/hand_gesture_control/tree/feat/model-benchmark) on Erdem's fork of
-`BerkayYagizEren/hand_gesture_control`. A pull request to Berkay's repo follows now that the pilot comparison is in.
+`BerkayYagizEren/hand_gesture_control`. [Pull request #1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) to Berkay's repo is open.
 Erdem's session keeps this file current; teammates post their own updates in [`status/`](status/README.md).
 
 **Last update: 29 Dec 2026, 20:30 (Istanbul)**
@@ -11,6 +11,7 @@ Erdem's session keeps this file current; teammates post their own updates in [`s
 | Who | Task | How |
 |---|---|---|
 | Berkay | Review and merge [the pull request](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) | GitHub |
+| Everyone | Paste the [agent prompt](docs/team/agent-prompt.md) into your coding agent: it sets up the branch, lets you test the app with our model and collects the numbers for your part | [`docs/team/agent-prompt.md`](docs/team/agent-prompt.md) |
 | Everyone | Write your part of the report and slides from the result files | [Report page](docs/report/index.html), tables below |
 | Everyone | Post a short update in `status/<your-name>.md` when you finish something | [`status/README.md`](status/README.md) |
 
@@ -258,7 +259,7 @@ Do not download the dataset onto a laptop: it is 128 GB, and everything we need 
 
 1. YOLO26s full: resume the last 4 of 9 epochs when Colab gives an L4 (about 8 h), then score it like YOLO26n (HaGRID
    test, MacBook speed, webcam clip, hand-labelled joints) and add it to the model menu, this file and the report.
-2. [Pull request #1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) to Berkay's repo; Berkay reviews and merges. The YOLO26s results follow on the same branch.
+2. [Pull request #1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) to Berkay's repo; Berkay reviews and merges; it does not need to wait for YOLO26s, whose results come in a small follow-up pull request.
 3. Report and presentation: each work package owner writes their part from the result files.
 4. Optional, for a stronger benchmark: a second webcam take (dim light or far from the camera) and a second labeller.
 5. Not done: curled fingers (fist, thumbs up, middle pinch) are where our joints fail; more training data or epochs
