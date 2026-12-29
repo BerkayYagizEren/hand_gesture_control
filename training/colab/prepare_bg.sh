@@ -29,7 +29,10 @@ stop_session() {  # a failed restore leaves a GPU session that is useless and st
 
 # The restore itself would wait up to 2 h for Drive; check the mount first, with a short limit.
 drive_end=$(( $(date +%s) + DRIVE_MINUTES * 60 ))
-until timeout 120 colab exec -s "$SESSION" -f "$CELL" --timeout 90 --env HG_PREP=drive </dev/null 2>&1 | grep -q "DRIVE=yes"; do
+# (output kept in a variable: with pipefail, `colab exec | grep -q` can fail on SIGPIPE after a match)
+while :; do
+  out="$(timeout 120 colab exec -s "$SESSION" -f "$CELL" --timeout 90 --env HG_PREP=drive </dev/null 2>&1)"
+  grep -q "DRIVE=yes" <<<"$out" && break
   if [ "$(date +%s)" -ge "$drive_end" ]; then
     echo "$(date -u +%H:%M) Drive not mounted on $SESSION after $DRIVE_MINUTES min (run: colab drivemount -s $SESSION)"
     stop_session; exit 3

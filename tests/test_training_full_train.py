@@ -305,3 +305,16 @@ def test_a_resume_changes_the_frozen_share_only_with_set_epochs():
     assert same is plan and "ignored" in note
     moved, note = full_train.share_update(plan, ["train_units=60"], True)
     assert moved["budget"] == {"train_units": 60.0, "safety": 1.1} and plan["budget"]["train_units"] == 54.0 and "-> 60.0" in note
+
+
+def test_bank_names_its_copy_and_onnx_by_epochs_done():
+    copy, onnx = full_train.bank_paths("/drive/hand-gesture", "joints-yolo26s-full", 4)  # 0-based epoch 4 = 5 done
+    assert copy.endswith("/bank/joints-yolo26s-full-e5.pt")
+    assert onnx == "/drive/hand-gesture/export/joints-yolo26s-full-e5.onnx"
+
+
+def test_bank_without_a_checkpoint_fails_and_writes_nothing(tmp_path):
+    config = os.path.join(os.path.dirname(full_train.__file__), "full_config.json")
+    with pytest.raises(SystemExit, match="BANK_FAILED no checkpoint"):
+        full_train.main(["bank", "--run", "joints-yolo26s-full", "--config", config, "--persist", str(tmp_path)])
+    assert list(tmp_path.iterdir()) == []

@@ -691,6 +691,34 @@ def run_full(config: dict, args, status: Status) -> dict:
     return record
 
 
+def bank_paths(persist: str, name: str, epoch: int) -> tuple[str, str]:
+    """Where `bank` keeps its copy of last.pt (on the VM) and the ONNX it exports (on Drive)."""
+    return f"{LOCAL}/bank/{name}-e{epoch + 1}.pt", f"{persist}/export/{name}-e{epoch + 1}.onnx"
+
+
+def cmd_bank(args) -> None:
+    """Export the run's current Drive last.pt as ONNX (export/<run>-e<N>.onnx), from a copy: the run folder,
+    plan.json and the checkpoint itself stay untouched, so a resume afterwards is unaffected. A session lost
+    later then still leaves a usable model of the epochs done."""
+    from training.export import describe_onnx, export_onnx
+
+    config = load_config(args.config, args.run, None, args.name)
+    name = config["name"]
+    source = f"{args.persist}/runs/{name}/weights/last.pt"
+    if not os.path.exists(source):
+        raise SystemExit(f"BANK_FAILED no checkpoint at {source}")
+    epoch = checkpoint_epoch(source)
+    if epoch < 0:
+        raise SystemExit(f"BANK_FAILED {source} is stripped or unreadable (training finished: use the final export)")
+    copy, onnx_path = bank_paths(args.persist, name, epoch)
+    os.makedirs(os.path.dirname(copy), exist_ok=True)
+    shutil.copyfile(source, copy)
+    export_args = export_onnx(copy, onnx_path, int(config["train"]["imgsz"]))
+    info = describe_onnx(onnx_path, tuple(config.get("export_check_sizes", (320, 416, 512))))
+    print("BANKED", json.dumps({"run": name, "epochs_done": epoch + 1, "onnx": onnx_path, "bytes": os.path.getsize(onnx_path),
+                                "export_args": export_args, "onnx_info": info}, default=str), flush=True)
+
+
 def cmd_check(args) -> None:
     """Preflight on the GPU VM before launching `run`: what it would do, with which plan. No writes."""
     config = load_config(args.config, args.run, args.budget, args.name)
@@ -959,6 +987,11 @@ def main(argv=None) -> None:
         each.add_argument("--fresh", action="store_true", help="move the Drive run aside and start over")
         each.add_argument("--allow-partial", action="store_true", help="train on a partial restore (rehearsals and tests)")
         each.add_argument("--name", default=None, help="run name instead of the config's (a rehearsal: its own folder, result, ONNX)")
+    bank = sub.add_parser("bank", help="export the run's current Drive last.pt as ONNX, leaving the run untouched")
+    bank.add_argument("--run", required=True)
+    bank.add_argument("--config", default=CONFIG)
+    bank.add_argument("--persist", default=DRIVE)
+    bank.add_argument("--name", default=None)
     budget_help = "override a budget value, e.g. restore_minutes=30 (repeatable)"
     for each in (run, check):
         each.add_argument("--budget", action="append", default=[], help=budget_help)
@@ -995,6 +1028,8 @@ def main(argv=None) -> None:
         cmd_run(args)
     elif args.cmd == "check":
         cmd_check(args)
+    elif args.cmd == "bank":
+        cmd_bank(args)
     elif args.cmd == "probe":
         cmd_probe(args)
     elif args.cmd == "split":
