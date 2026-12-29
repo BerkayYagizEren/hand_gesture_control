@@ -90,21 +90,14 @@ class PoseClassifier:
         start = self.pinch_start_ratio
         if hand.world_estimated:
             start = min(start, self.flat_pinch_start_ratio)
-        is_pinch = (
-            index_ratio < start
-            and not _too_curled_to_pinch(hand, states, Finger.INDEX)
-            and not _tips_uncertain(hand, HandLandmark.INDEX_FINGER_TIP)
-        )
-        is_middle_pinch = (
-            middle_ratio < start
-            and not _too_curled_to_pinch(hand, states, Finger.MIDDLE)
-            and not _tips_uncertain(hand, HandLandmark.MIDDLE_FINGER_TIP)
-        )
-        if is_pinch and is_middle_pinch:
-            return Pose.PINCH if index_ratio <= middle_ratio else Pose.MIDDLE_PINCH
-        if is_pinch:
+        is_pinch = index_ratio < start and not _too_curled_to_pinch(hand, states, Finger.INDEX)
+        is_middle_pinch = middle_ratio < start and not _too_curled_to_pinch(hand, states, Finger.MIDDLE)
+        if is_pinch and is_middle_pinch:  # the closer finger decides which click it is
+            is_pinch, is_middle_pinch = index_ratio <= middle_ratio, index_ratio > middle_ratio
+        # Then no click on tips the joint model is unsure of; never the other click instead.
+        if is_pinch and not _tips_uncertain(hand, HandLandmark.INDEX_FINGER_TIP):
             return Pose.PINCH
-        if is_middle_pinch:
+        if is_middle_pinch and not _tips_uncertain(hand, HandLandmark.MIDDLE_FINGER_TIP):
             return Pose.MIDDLE_PINCH
 
         if all_four_curled:

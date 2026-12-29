@@ -164,3 +164,13 @@ def test_no_pinch_is_called_on_an_uncertain_fingertip(name, tip):
         assert rules.classify(dataclasses.replace(hand, uncertain_landmarks=frozenset({unsure}))).pose not in CLICKS
     # Other uncertain joints do not matter.
     assert rules.classify(dataclasses.replace(hand, uncertain_landmarks=frozenset({HandLandmark.PINKY_TIP}))).pose is Pose[name]
+
+
+@pytest.mark.parametrize("closer, unsure", [("MIDDLE_PINCH", HandLandmark.MIDDLE_FINGER_TIP), ("PINCH", HandLandmark.INDEX_FINGER_TIP)])
+def test_an_uncertain_tip_never_turns_one_click_into_the_other(closer, unsure):
+    """Both fingers near the thumb: the closer one decides, and when its tip is uncertain there is no click at
+    all, not the other click."""
+    hand = dataclasses.replace(flat(POSES["OPEN_PALM"]), uncertain_landmarks=frozenset({unsure}))
+    index_ratio, middle_ratio = (0.3, 0.2) if closer == "MIDDLE_PINCH" else (0.2, 0.3)
+    assert rules._pose(dataclasses.replace(hand, uncertain_landmarks=frozenset()), index_ratio, middle_ratio) is Pose[closer]
+    assert rules._pose(hand, index_ratio, middle_ratio) not in CLICKS
