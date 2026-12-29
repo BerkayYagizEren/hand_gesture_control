@@ -23,8 +23,8 @@ Facts as of 29 Dec 2026 (if STATUS.md in the repo says otherwise, STATUS.md wins
 - Hand detection on 6,000 HaGRID test images: F1 0.991 (MediaPipe 0.910; ours at Ultralytics' best-F1 point,
   MediaPipe at the app's threshold).
 - Speed on a MacBook (Apple M5, CPU): 53 fps (MediaPipe 126).
-- Second model YOLO26s-pose: full training at 5 of 9 epochs, finishing when Colab gives a GPU; until then the YOLO26s
-  numbers are from its pilot.
+- Second model YOLO26s-pose: its full training was stopped at 5 of 9 epochs and is not part of the results; the
+  YOLO26s numbers are from its pilot.
 
 1. Get the code. If this folder has no clone: git clone https://github.com/BerkayYagizEren/hand_gesture_control.git
    and cd into it. If PR #1 is already merged, stay on main and git pull. Otherwise:
@@ -60,7 +60,7 @@ Facts as of 29 Dec 2026 (if STATUS.md in the repo says otherwise, STATUS.md wins
    file it comes from, and you check every number I write against those files. Keep these limits in what I write: one
    webcam take (one person, normal light), one labeller for the 200 hand-labelled frames, HaGRID's joints were made by
    MediaPipe (joint scores on HaGRID are agreement with MediaPipe, not accuracy), the hand detection protocols differ as
-   above, and YOLO26s full is not finished until STATUS.md says so.
+   above, and YOLO26s full was stopped at 5 of 9 epochs and is not part of the results.
 8. Write status/<my first name in lower case>.md from the template in status/README.md: what I did, my app test notes
    from step 5 and what is next. Commit only that file on a new branch and open a pull request with gh against
    erdemylmaz/hand_gesture_control branch feat/model-benchmark, or against Berkay's main if PR #1 is merged. If I have

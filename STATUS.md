@@ -4,7 +4,7 @@ Branch [`feat/model-benchmark`](https://github.com/erdemylmaz/hand_gesture_contr
 `BerkayYagizEren/hand_gesture_control`. [Pull request #1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) to Berkay's repo is open.
 Erdem's session keeps this file current; teammates post their own updates in [`status/`](status/README.md).
 
-**Last update: 29 Dec 2026, 20:30 (Istanbul)**
+**Last update: 29 Dec 2026, 23:40 (Istanbul)**
 
 ## What you need to do now
 
@@ -45,7 +45,7 @@ gesture detectors.
 | Webcam clip: Erdem, normal light, 48 prompts, 14,339 frames | Recorded; every model benchmarked |
 | Pilot training of our 8 models | Done (20 Dec) |
 | Full training of YOLO26n on the whole train split | Done (21 Dec, 12 epochs) |
-| Full training of YOLO26s on the whole train split | 5 of 9 epochs done; resumes when Colab gives an L4 again (refused all evening on 29 Dec) |
+| Full training of YOLO26s on the whole train split | Stopped at 5 of 9 epochs (29 Dec); not part of the results |
 | Hand-labelled joints, 200 frames | Done: Berkay labelled all 5 parts; every joint model scored on them |
 | Pull request to Berkay's repo | Open: [#1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) (29 Dec) |
 
@@ -178,7 +178,7 @@ YOLO11n (rules).
 
 What we found:
 
-- YOLO26n-pose and YOLO26s-pose both get a full run. YOLO26n runs in real time on the MacBook (45 fps) and has the fewest unwanted
+- YOLO26n-pose and YOLO26s-pose were both picked for a full run (YOLO26s was stopped at 5 of 9 epochs). YOLO26n runs in real time on the MacBook (45 fps) and has the fewest unwanted
   mouse actions at rest (4, MediaPipe 7). YOLO26s-pose has the best joints (0.587) but is slower (31 fps) and took 1.5
   times as long to train. YOLO11n-pose is faster, but its joints are weaker (0.447) and it fired 18 unwanted mouse
   actions at rest.
@@ -257,9 +257,9 @@ Do not download the dataset onto a laptop: it is 128 GB, and everything we need 
 
 ## What comes next
 
-1. YOLO26s full: resume the last 4 of 9 epochs when Colab gives an L4 (about 8 h), then score it like YOLO26n (HaGRID
-   test, MacBook speed, webcam clip, hand-labelled joints) and add it to the model menu, this file and the report.
-2. [Pull request #1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) to Berkay's repo; Berkay reviews and merges; it does not need to wait for YOLO26s, whose results come in a small follow-up pull request.
+1. [Pull request #1](https://github.com/BerkayYagizEren/hand_gesture_control/pull/1) to Berkay's repo; Berkay reviews and merges.
+2. YOLO26s full is stopped at 5 of 9 epochs and not part of the results. Its checkpoint stays on Drive
+   (`hand-gesture/runs/joints-yolo26s-full/weights/last.pt`); finishing it would need paid GPU time.
 3. Report and presentation: each work package owner writes their part from the result files.
 4. Optional, for a stronger benchmark: a second webcam take (dim light or far from the camera) and a second labeller.
 5. Not done: curled fingers (fist, thumbs up, middle pinch) are where our joints fail; more training data or epochs
@@ -275,14 +275,16 @@ Do not download the dataset onto a laptop: it is 128 GB, and everything we need 
 - Model weights, the dataset, webcam clips and labelling frames are never committed.
 - One webcam take (normal light) is enough for now; dim and far takes are optional.
 - Labelling parts were assigned one per team member; Berkay labelled all five (25 Dec).
-- Both YOLO26n-pose and YOLO26s-pose are trained fully; the app's model menu will offer both (Erdem, 20 Dec).
+- Both YOLO26n-pose and YOLO26s-pose are trained fully; the app's model menu will offer both (Erdem, 20 Dec;
+  YOLO26s full later stopped, see 29 Dec).
   YOLO26n is the fast option, YOLO26s the more accurate one.
 - The full run uses the whole HaGRIDv2 train split and starts from the pilot's weights (warm start).
 - Budget for both full runs: 150 Colab units, split so both get 12 epochs (about 51 and 84 units).
 - YOLO26s: 9 epochs (58 units) after the idle night cost about 40 units; the 44.5-unit floor stays (22 Dec).
 - Our fingertip-confidence gate (no pinch below 0.99) is on for the full YOLO26n model only (22 Dec); each model gets
   its own limit, chosen on the clip's first repeat with `benchmarks.tools.tip_gate`.
-- YOLO26s full is finished, not stopped at epoch 5: resume its last 4 epochs (about 21 units) (Erdem, 29 Dec).
+- YOLO26s full stops at 5 of 9 epochs and is not part of the results: no more paid GPU time for the project, the
+  YOLO26s rows stay the pilot (Erdem, 29 Dec, replacing the same day's decision to resume it).
 - The pull request goes against Berkay's `main` and includes his 5 unmerged commits from `feat/fantasy-mode` and
   `feat/swap-mode` (Erdem, 22 Dec).
 
@@ -293,9 +295,12 @@ Do not download the dataset onto a laptop: it is 128 GB, and everything we need 
 
 ## Log
 
+- 29 Dec, late: no more paid GPU time for the project (Erdem); YOLO26s full stopped at 5 of 9 epochs and taken out
+  of the model menu.
 - 29 Dec: Berkay's 200 hand-labelled frames in; MediaPipe and all four joint models scored on them (MediaPipe 93.5%
   of joints within 5% of the hand size, YOLO26n full 81.9%). A review fix: an unsure fingertip can no longer swap left
-  and right click. YOLO26s resume waiting for a Colab L4.
+  and right click. Colab refused an L4 all evening; YOLO26s full stopped at 5 of 9 epochs, not part of the results
+  (no paid GPU time).
 - 23 Dec: the YOLO26s resume failed: no Drive sign-in came, and the script did not notice, so the GPU machine billed
   idle for about 4.5 h (about 12.5 units). The resume now waits for the sign-in and stops the machine on every failure.
 - 22 Dec, 22:37: Colab took the YOLO26s machine back after epoch 5 of 9.

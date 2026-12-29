@@ -1,6 +1,6 @@
 """Chooses `min_tip_confidence` for a joint model from a webcam clip: one repeat chooses, the others check.
 
-    .venv/bin/python -m benchmarks.tools.tip_gate --backend joints-yolo26s-full
+    .venv/bin/python -m benchmarks.tools.tip_gate --backend joints-yolo26n-full
 
 Runs the backend over the clip with the gate off and records, per frame, the pose the rule classifier gives
 (stateless, no voting) and the keypoint confidence of the thumb tip and of the fingertip of that click. A frame

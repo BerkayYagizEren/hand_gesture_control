@@ -60,7 +60,7 @@ nav a{color:var(--ink);flex:none}
 <header><div class="wrap">
 <h1>Our own hand-joint model comes close to MediaPipe on open hands and falls well behind on curled fingers</h1>
 <p>Final results of the CENG391 hand gesture project. We trained our own 21-joint hand model on HaGRIDv2 and compared it with the MediaPipe API the app used, on the same data and the same MacBook: on joints clicked by hand, on 6,000 HaGRID test images of people never seen in training, and on a webcam take that runs the real app pipeline.</p>
-<div class="meta">29 Dec 2026, evening. Branch feat/model-benchmark. Every number comes from a file in benchmarks/results/ or training/results/pilots/. YOLO26s-pose, full is still training (5 of 9 epochs) and is added when it ends.</div>
+<div class="meta">29 Dec 2026, evening. Branch feat/model-benchmark. Every number comes from a file in benchmarks/results/ or training/results/pilots/. YOLO26s-pose, full was stopped at 5 of 9 epochs and is not part of the results; the YOLO26s rows are its pilot.</div>
 </div></header>
 
 <div class="wrap">
@@ -126,12 +126,12 @@ nav a{color:var(--ink);flex:none}
 
 <section id="full">
 <h2>Full training on the whole HaGRIDv2 train split</h2>
-<p>Both full runs start from their pilot's weights and train on all 821,458 train images of 57,656 people, on a Colab L4. YOLO26n-pose ran 12 epochs in 14.8 h. YOLO26s-pose was planned for 9 epochs; Colab took its machine back after epoch 5 and the last 4 epochs resume when Colab gives an L4 again (it refused all evening on 29 Dec).</p>
+<p>Both full runs start from their pilot's weights and train on all 821,458 train images of 57,656 people, on a Colab L4. YOLO26n-pose ran 12 epochs in 14.8 h. YOLO26s-pose was planned for 9 epochs; Colab took its machine back after epoch 5, and we stopped it there rather than buy more GPU time. It is not part of the results: it was never exported or scored.</p>
 <div class="two">
 <div class="chart">
 <h3 style="margin-top:0">Joint mAP50-95 after each epoch (validation images)</h3>
 <div id="epochbars"></div>
-<p class="note">YOLO26s after epoch 5 is already above YOLO26n's final epoch on the validation images. Its learning rate had not yet come down, so its last epochs should add more than YOLO26n's last three (+0.009).</p>
+<p class="note">Validation scores only, logged during training. YOLO26s's 5 epochs are shown for the record; the run was stopped there and not scored on the test images, the MacBook, the webcam take or the hand-labelled frames.</p>
 </div>
 <div>
 <h3 style="margin-top:0">Our models, in training order</h3>
@@ -212,7 +212,7 @@ nav a{color:var(--ink);flex:none}
 <div class="scroll"><table class="stack">
 <thead><tr><th>Limit</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td>YOLO26s-pose, full: 5 of 9 epochs</td><td>Its scores are added when the last 4 epochs finish; until then the YOLO26s rows are the pilot.</td></tr>
+<tr><td>YOLO26s-pose, full: stopped at 5 of 9 epochs</td><td>Not part of the results; we chose not to buy more GPU time. The YOLO26s rows are its pilot (16 epochs on 48,000 images).</td></tr>
 <tr><td>One webcam take, one labeller</td><td>One person, normal light, one camera. Dim light and far from the camera were planned but not recorded; no second labeller to measure how much two people's clicks differ.</td></tr>
 <tr><td>Curled fingers</td><td>Our joints fail on fist and thumbs up, and the right click (middle pinch) suffers for it. More training on those poses is the next model work.</td></tr>
 <tr><td>HaGRID joint scores</td><td>HaGRID's joints come from MediaPipe, so our joint mAP there is agreement with MediaPipe, not accuracy. The hand-labelled frames are the accuracy check.</td></tr>
@@ -245,9 +245,9 @@ const joints=[
  ["YOLO26n-pose, pilot",.815,.517,22.18,45.09,.939523,.912481,.573361,.577523,25,21,4,4,0,0],
  ["YOLO11n-pose, pilot",.834,.447,10.95,91.32,1.0,1.0,.550311,.349116,24,22,18,17,2,0]];
 document.getElementById('jointtab').innerHTML=joints.map(r=>`<tr${r[14]?' class="us"':''}><td>${r[0]}</td><td class="n">${f3(r[1])}</td><td class="n">${f3(r[2])}</td><td class="n">${f1(r[3])}</td><td class="n">${i0(r[4])}</td><td class="n">${p1(r[5])}</td><td class="n">${p1(r[6])}</td><td class="n">${p1(r[7])} / ${p1(r[8])}</td><td class="n">${r[9]} / ${r[10]}</td><td class="n">${r[11]} / ${r[12]}</td><td class="n">${r[13]} of 3</td></tr>`).join('');
-const runs=[["joints-yolo26n","Joints","YOLO26n-pose","1.9 h","Done"],["gestures-yolo26n","Gestures","YOLO26n","1.2 h","Done"],["joints-yolo11n","Joints","YOLO11n-pose","1.1 h","Done"],["joints-yolo26s","Joints","YOLO26s-pose","2.9 h","Done"],["gestures-yolo11n","Gestures","YOLO11n","0.9 h","Done"],["gestures-yolov10n","Gestures","YOLOv10n","1.3 h","Done"],["gestures-yolo26s","Gestures","YOLO26s","2.0 h","Done"],["hands-yolov10n","Hand box","YOLOv10n","1.2 h","Done"],["joints-yolo26n, full","Joints","the joints-yolo26n pilot","14.8 h","Done"],["joints-yolo26s, full","Joints","the joints-yolo26s pilot","9.3 h so far","5 of 9 epochs"]];
+const runs=[["joints-yolo26n","Joints","YOLO26n-pose","1.9 h","Done"],["gestures-yolo26n","Gestures","YOLO26n","1.2 h","Done"],["joints-yolo11n","Joints","YOLO11n-pose","1.1 h","Done"],["joints-yolo26s","Joints","YOLO26s-pose","2.9 h","Done"],["gestures-yolo11n","Gestures","YOLO11n","0.9 h","Done"],["gestures-yolov10n","Gestures","YOLOv10n","1.3 h","Done"],["gestures-yolo26s","Gestures","YOLO26s","2.0 h","Done"],["hands-yolov10n","Hand box","YOLOv10n","1.2 h","Done"],["joints-yolo26n, full","Joints","the joints-yolo26n pilot","14.8 h","Done"],["joints-yolo26s, full","Joints","the joints-yolo26s pilot","9.3 h","Stopped at 5 of 9"]];
 document.getElementById('runtab').innerHTML=runs.map(([a,b,c,h,s])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td><td class="n">${h}</td><td><span class="pill ${s==='Done'?'':'run'}">${s}</span></td></tr>`).join('');
-const epochs={"YOLO26n-pose, full (12 epochs)":[.5062,.5361,.5557,.5738,.5863,.5944,.6028,.6079,.6116,.6137,.6179,.6205],"YOLO26s-pose, full (5 of 9 so far)":[.5662,.5957,.6109,.6260,.6378]};
+const epochs={"YOLO26n-pose, full (12 epochs)":[.5062,.5361,.5557,.5738,.5863,.5944,.6028,.6079,.6116,.6137,.6179,.6205],"YOLO26s-pose, full (stopped after 5 of 9)":[.5662,.5957,.6109,.6260,.6378]};
 document.getElementById('epochbars').innerHTML=Object.entries(epochs).map(([name,vals])=>`<div class="grp"><h4>${name}</h4>${vals.map((v,i)=>`<div class="row" role="img" aria-label="${name} epoch ${i+1}: ${v.toFixed(3)}"><span>Epoch ${i+1}</span><div class="track"><div class="bar ours" style="width:${v/.7*100}%"></div></div><span class="num">${v.toFixed(3)}</span></div>`).join('')}</div>`).join('');
 const det=[
  ["MediaPipe (app threshold 0.5)",.961,.865,.910,null,0],
